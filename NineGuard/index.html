@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>NineGuard — Client WireGuard per iOS 9 / WireGuard client for iOS 9</title>
-  <meta name="description" content="NineGuard è un client WireGuard per iPad e iPhone jailbroken con iOS 9 e ARMv7, senza NetworkExtension: app, daemon root e wireguard-go su utun, con full tunnel, DNS e watchdog del cambio rete." />
+  <meta name="description" content="NineGuard è un client WireGuard per iPad e iPhone jailbroken con iOS 9 e ARMv7, senza NetworkExtension: app, daemon root e wireguard-go su utun, con full tunnel, DNS, watchdog del cambio rete e interfaccia in cinque lingue." />
   <meta name="keywords" content="NineGuard, WireGuard, iOS 9, VPN, jailbreak, iPad mini, wireguard-go, utun, legacy iOS, ARMv7, old iPad, Theos" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://lukelefox.github.io/NineGuard/" />
@@ -27,7 +27,8 @@
     "name": "NineGuard",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "iOS 9",
-    "softwareVersion": "0.3.2",
+    "softwareVersion": "0.3.3",
+    "inLanguage": ["it", "en", "fr", "de", "es"],
     "description": "WireGuard client for jailbroken iOS 9 / ARMv7 devices without NetworkExtension, built from an app, a root launchd daemon and wireguard-go on utun.",
     "url": "https://lukelefox.github.io/NineGuard/",
     "downloadUrl": "https://github.com/LukeLeFox/NineGuard/releases/latest",
@@ -67,7 +68,7 @@
     <section class="disclosure project-summary" aria-labelledby="nineguard-status">
       <div class="disclosure-title" id="nineguard-status">
         <span class="status-dot" aria-hidden="true"></span>
-        NineGuard 0.3.2 · release corrente / current release · full tunnel + DNS
+        NineGuard 0.3.3 · release corrente / current release · full tunnel + DNS · 5 lingue / 5 languages
       </div>
 
       <div class="language-grid">
@@ -90,6 +91,7 @@
         <span class="project-badge">C</span>
         <span class="project-badge">Theos</span>
         <span class="project-badge">MIT</span>
+        <span class="project-badge">IT · EN · FR · DE · ES</span>
       </div>
 
       <div class="project-actions">
@@ -146,6 +148,7 @@
               <li>Statistiche ogni 5 secondi: handshake, traffico e stato della rete</li>
               <li>Ripristino automatico di route e DNS dopo crash del motore o del daemon</li>
               <li>Verifica dell'IP pubblico dall'app</li>
+              <li>App in italiano, inglese, francese, tedesco e spagnolo, secondo la lingua dell'iPad</li>
             </ul>
           </div>
           <div class="language-block">
@@ -161,6 +164,7 @@
               <li>Statistics every 5 seconds: handshake, traffic and network state</li>
               <li>Automatic route and DNS recovery after engine or daemon crashes</li>
               <li>Public IP check from the app</li>
+              <li>App in Italian, English, French, German and Spanish, following the iPad's language</li>
             </ul>
           </div>
         </div>
@@ -175,11 +179,11 @@
         <div class="project-copy">
           <p>
             <span class="language-label">Italiano</span>
-            Verificato su iPad mini 1 con iOS 9.3.6: profilo reale in full tunnel (l'IP pubblico diventa quello del server VPN), crash simulati di motore e daemon, cambio Wi-Fi da casa a hotspot e ritorno. Limiti noti: in full tunnel l'icona Wi-Fi sparisce dalla barra di stato e l'IPv6 non passa nel tunnel, quindi su reti con IPv6 quel traffico esce fuori dalla VPN.
+            Verificato su iPad mini 1 con iOS 9.3.6: profilo reale in full tunnel (l'IP pubblico diventa quello del server VPN), crash simulati di motore e daemon, cambio Wi-Fi da casa a hotspot e ritorno, interfaccia controllata in tutte e cinque le lingue. Limiti noti: in full tunnel l'icona Wi-Fi sparisce dalla barra di stato e l'IPv6 non passa nel tunnel, quindi su reti con IPv6 quel traffico esce fuori dalla VPN.
           </p>
           <p>
             <span class="language-label">English</span>
-            Verified on an iPad mini 1 running iOS 9.3.6: a real profile in full tunnel (the public IP becomes the VPN server's), simulated engine and daemon crashes, and a Wi-Fi switch from home to a hotspot and back. Known limits: in full tunnel the Wi-Fi icon disappears from the status bar, and IPv6 is not routed through the tunnel, so on IPv6 networks that traffic leaves outside the VPN.
+            Verified on an iPad mini 1 running iOS 9.3.6: a real profile in full tunnel (the public IP becomes the VPN server's), simulated engine and daemon crashes, a Wi-Fi switch from home to a hotspot and back, and the interface checked in all five languages. Known limits: in full tunnel the Wi-Fi icon disappears from the status bar, and IPv6 is not routed through the tunnel, so on IPv6 networks that traffic leaves outside the VPN.
           </p>
         </div>
       </article>
@@ -205,8 +209,9 @@
         </div>
 
         <div class="profile-terminal">
-          <div><span class="terminal-key">current_release</span><span class="terminal-equals">=</span><span class="terminal-value">0.3.2</span></div>
-          <div><span class="terminal-key">app_build</span><span class="terminal-equals">=</span><span class="terminal-value">17</span></div>
+          <div><span class="terminal-key">current_release</span><span class="terminal-equals">=</span><span class="terminal-value">0.3.3</span></div>
+          <div><span class="terminal-key">app_build</span><span class="terminal-equals">=</span><span class="terminal-value">18</span></div>
+          <div><span class="terminal-key">languages</span><span class="terminal-equals">=</span><span class="terminal-value">it, en, fr, de, es</span></div>
           <div><span class="terminal-key">bundle_id</span><span class="terminal-equals">=</span><span class="terminal-value">dev.luke.nineguard</span></div>
           <div><span class="terminal-key">companion</span><span class="terminal-equals">=</span><span class="terminal-value">dev.luke.nineguard.daemon</span></div>
           <div><span class="terminal-key">engine</span><span class="terminal-equals">=</span><span class="terminal-value">wireguard-go 0.0.20200320</span></div>
