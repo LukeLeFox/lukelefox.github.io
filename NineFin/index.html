@@ -27,7 +27,7 @@
     "name": "NineFin",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "iOS 9",
-    "softwareVersion": "0.7.5",
+    "softwareVersion": "0.8.0",
     "description": "Native Jellyfin client for legacy iOS 9 devices with persistent background downloads, offline playback and progress synchronization.",
     "url": "https://lukelefox.github.io/NineFin/",
     "downloadUrl": "https://github.com/LukeLeFox/NineFin/releases/latest",
@@ -67,7 +67,7 @@
     <section class="disclosure project-summary" aria-labelledby="ninefin-status">
       <div class="disclosure-title" id="ninefin-status">
         <span class="status-dot" aria-hidden="true"></span>
-        NineFin 0.7.5 · release corrente / current release · affidabilità / reliability
+        NineFin 0.8.0 · release corrente / current release · English UI
       </div>
 
       <div class="language-grid">
@@ -150,6 +150,7 @@
               <li>Selezione di tracce audio e sottotitoli, sottotitoli disattivati di default</li>
               <li>Download ripresi dopo errori di rete o chiusura forzata dell'app</li>
               <li>Video esclusi dal backup iCloud/iTunes</li>
+              <li>Interfaccia in italiano e inglese, secondo la lingua del sistema</li>
             </ul>
           </div>
           <div class="language-block">
@@ -172,6 +173,7 @@
               <li>Audio-track and subtitle selection, subtitles off by default</li>
               <li>Downloads resumed after network errors or a force-quit</li>
               <li>Downloaded media excluded from iCloud/iTunes backups</li>
+              <li>Italian and English interface, following the system language</li>
             </ul>
           </div>
         </div>
@@ -180,12 +182,26 @@
       <article class="item">
         <div class="project-head">
           <span class="project-index">03</span>
-          <h2>Novità della 0.7.5 / What's new in 0.7.5</h2>
-          <span class="repo-link">0.7.5</span>
+          <h2>Novità della 0.8.0 / What's new in 0.8.0</h2>
+          <span class="repo-link">0.8.0</span>
         </div>
         <div class="project-copy">
           <p>
             <span class="language-label">Italiano</span>
+            NineFin parla inglese: l'interfaccia segue la lingua del sistema, e i dispositivi in
+            italiano restano in italiano. Il profilo di transcodifica chiede ora a Jellyfin H.264 a
+            8 bit, al massimo 30 fps e audio stereo, così anche le sorgenti 10 bit vengono convertite in
+            un formato che i decoder di iOS 9 possono leggere; l'iPad 2 è limitato a 720p come da specifiche Apple.
+          </p>
+          <p>
+            <span class="language-label">English</span>
+            NineFin now speaks English: the interface follows the system language, and devices set to
+            Italian stay in Italian. The transcoding profile now asks Jellyfin for 8-bit H.264, at most
+            30 fps and stereo audio, so 10-bit sources are converted to a format iOS 9 decoders can read; iPad 2 is limited to
+            720p as specified by Apple.
+          </p>
+          <p>
+            <span class="language-label">0.7.5 · Italiano</span>
             Una release di affidabilità. Inizio e avanzamento della riproduzione arrivano di nuovo ai
             server Jellyfin recenti, quindi Continua a guardare segue quello che guardi in NineFin. I
             download interrotti da errori di rete o dalla chiusura forzata dell'app riprendono dalla
@@ -194,7 +210,7 @@
             200 titoli.
           </p>
           <p>
-            <span class="language-label">English</span>
+            <span class="language-label">0.7.5 · English</span>
             A reliability release. Playback start and progress reach recent Jellyfin servers again, so
             Continue Watching follows what you watch in NineFin. Downloads interrupted by network errors
             or a force-quit resume in the same queue position, offline progress is no longer lost when a
@@ -251,8 +267,8 @@
         </div>
 
         <div class="profile-terminal">
-          <div><span class="terminal-key">current_release</span><span class="terminal-equals">=</span><span class="terminal-value">0.7.5</span></div>
-          <div><span class="terminal-key">build</span><span class="terminal-equals">=</span><span class="terminal-value">16</span></div>
+          <div><span class="terminal-key">current_release</span><span class="terminal-equals">=</span><span class="terminal-value">0.8.0</span></div>
+          <div><span class="terminal-key">build</span><span class="terminal-equals">=</span><span class="terminal-value">17</span></div>
           <div><span class="terminal-key">bundle_id</span><span class="terminal-equals">=</span><span class="terminal-value">dev.luke.ninefin</span></div>
           <div><span class="terminal-key">deployment_target</span><span class="terminal-equals">=</span><span class="terminal-value">iOS 9.0</span></div>
           <div><span class="terminal-key">architecture</span><span class="terminal-equals">=</span><span class="terminal-value">armv7</span></div>
