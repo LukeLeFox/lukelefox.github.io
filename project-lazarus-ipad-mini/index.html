@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project Lazarus — Linux in RAM su iPad mini 1 / Linux in RAM on the iPad mini 1</title>
+  <meta name="description" content="Linux 6.12 avviato in RAM su un iPad mini di prima generazione (A5, P107) senza toccare iOS né la NAND. Linux 6.12 booted in RAM on a first-generation iPad mini (A5, P107) without touching iOS or the NAND." />
+  <meta name="keywords" content="Project Lazarus, iPad mini Linux, iPad2,7, P107, Apple A5, S5L8942X, OrchardLinux, m1n1, kloader, kDFU, iocaste" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://lukelefox.github.io/project-lazarus-ipad-mini/" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=19" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Project Lazarus — Linux in RAM on the iPad mini 1" />
+  <meta property="og:description" content="Linux 6.12 booted in RAM on a first-generation iPad mini (Apple A5, P107) through kDFU, m1n1 and OrchardLinux, without touching iOS or the NAND." />
+  <meta property="og:url" content="https://lukelefox.github.io/project-lazarus-ipad-mini/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Project Lazarus — Linux in RAM on the iPad mini 1" />
+  <meta name="twitter:description" content="Linux 6.12 booted in RAM on a first-generation iPad mini (Apple A5, P107) through kDFU, m1n1 and OrchardLinux, without touching iOS or the NAND." />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="project-mark" aria-hidden="true">LZ</div>
+        <div class="brand-text">
+          <div class="eyebrow">~/lukelefox/project-lazarus-ipad-mini</div>
+          <h1>Project Lazarus</h1>
+          <p><span class="prompt" aria-hidden="true">$</span> iPad mini 1 · Apple A5 · Linux in RAM / Linux in RAM · OrchardLinux</p>
+        </div>
+      </div>
+      <nav class="topnav" aria-label="Project Lazarus navigation">
+        <a class="nav-button" href="../"><span aria-hidden="true">./</span>home <small>Tech Diary</small></a>
+      </nav>
+    </header>
+
+    <section class="disclosure project-summary" aria-labelledby="lazarus-status">
+      <div class="disclosure-title" id="lazarus-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        sperimentale / experimental · avvia in RAM / boots in RAM
+      </div>
+      <div class="language-grid">
+        <div class="language-block">
+          <span class="language-label">Italiano</span>
+          <p>Un iPad mini di prima generazione (iPad2,7, Wi-Fi + Cellular) con iOS 9.3.6 torna utile avviando Linux 6.12 interamente in RAM. Si entra da iOS in kDFU con kloader, poi iBSS/iBEC patchati, m1n1 e il kernel OrchardLinux. iOS e la NAND restano intatti: un riavvio riporta tutto com'era.</p>
+        </div>
+        <div class="language-block">
+          <span class="language-label">English</span>
+          <p>A first-generation iPad mini (iPad2,7, Wi-Fi + Cellular) on iOS 9.3.6 comes back to life by booting Linux 6.12 entirely in RAM. iOS enters kDFU through kloader, then patched iBSS/iBEC, m1n1 and the OrchardLinux kernel take over. iOS and the NAND stay untouched: one reboot puts everything back.</p>
+        </div>
+      </div>
+      <div class="project-badges" aria-label="Project technologies">
+        <span class="project-badge">Apple A5</span>
+        <span class="project-badge">ARMv7</span>
+        <span class="project-badge">Linux 6.12</span>
+        <span class="project-badge">OrchardLinux</span>
+        <span class="project-badge">m1n1</span>
+        <span class="project-badge">kDFU</span>
+        <span class="project-badge">BusyBox</span>
+      </div>
+      <div class="project-actions">
+        <a class="nav-button" href="https://github.com/LukeLeFox/project-lazarus-ipad-mini" target="_blank" rel="noopener"><span aria-hidden="true">./</span>sorgente / source <small>GitHub ↗</small></a>
+        <a class="nav-button" href="https://github.com/LukeLeFox/project-lazarus-ipad-mini#how-to-reproduce" target="_blank" rel="noopener"><span aria-hidden="true">./</span>riprodurre / reproduce <small>README ↗</small></a>
+        <a class="nav-button" href="https://github.com/OrchardLinux/orchard" target="_blank" rel="noopener"><span aria-hidden="true">./</span>upstream <small>OrchardLinux ↗</small></a>
+      </div>
+    </section>
+
+    <div class="section-title"><span>01</span> Panoramica / Project overview</div>
+
+    <main class="list">
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">01</span>
+          <h2>Cosa funziona / What works</h2>
+          <span class="repo-link">run3 · 15/12/2026</span>
+        </div>
+        <div class="language-grid">
+          <div class="language-block">
+            <span class="language-label">Italiano</span>
+            <ul class="project-list">
+              <li>kDFU con kloader da iOS 9.3.6 + iocaste</li>
+              <li>iBSS/iBEC 8.4.1 patchati → m1n1 32 bit → Linux in circa 4 secondi</li>
+              <li>Shell di root via USB seriale e console sullo schermo</li>
+              <li>GPU SGX543MP2: firmware caricato, microkernel attivo su 2 core</li>
+              <li>Touchscreen <code>apple-z2</code> pronto come dispositivo di input</li>
+              <li>Wi-Fi BCM4334: interfaccia <code>wlan0</code> attiva</li>
+              <li>Prima volta documentata della rotta m1n1 su una scheda A5</li>
+            </ul>
+          </div>
+          <div class="language-block">
+            <span class="language-label">English</span>
+            <ul class="project-list">
+              <li>kDFU through kloader from iOS 9.3.6 + iocaste</li>
+              <li>Patched iBSS/iBEC 8.4.1 → 32-bit m1n1 → Linux in about 4 seconds</li>
+              <li>Root shell over USB serial and console on the screen</li>
+              <li>SGX543MP2 GPU: firmware loaded, microkernel up on 2 cores</li>
+              <li><code>apple-z2</code> touchscreen ready as an input device</li>
+              <li>BCM4334 Wi-Fi: <code>wlan0</code> up</li>
+              <li>First documented run of the m1n1 route on an A5 board</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">02</span>
+          <h2>Prossimo test / Next test</h2>
+          <span class="repo-link">immagine full / full image</span>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Un'immagine RAM riproducibile da 3,2 MB aggiunge Bluetooth, database regolatorio Wi-Fi, <code>iw</code> e <code>wpa_supplicant</code>, SSH con sola chiave su rete USB e lo script <code>lazarus-test</code>, che verifica schermo, retroilluminazione, batteria, accelerometro, touch, tasti, Wi-Fi e Bluetooth in un unico report.</p><p><span class="language-label">English</span> A reproducible 3.2 MB RAM image adds Bluetooth, the Wi-Fi regulatory database, <code>iw</code> and <code>wpa_supplicant</code>, key-only SSH over a USB network and the <code>lazarus-test</code> script, which checks display, backlight, battery, accelerometer, touch, buttons, Wi-Fi and Bluetooth in one report.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">03</span>
+          <h2>Sicurezza e privacy / Safety and privacy</h2>
+          <span class="repo-link">solo RAM / RAM only</span>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Il controller della flash è disattivato nel device tree di test, quindi Linux non vede la NAND. Prima di tutto sono stati salvati un backup e i blob SHSH, che restano privati. Il repository non contiene firmware Apple, identificativi del dispositivo, chiavi private o password.</p><p><span class="language-label">English</span> The flash controller is disabled in the test device tree, so Linux never sees the NAND. A backup and SHSH blobs were saved first and stay private. The repository holds no Apple firmware, device identifiers, private keys or passwords.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">04</span>
+          <h2>Contributi e crediti / Upstream and credits</h2>
+          <span class="repo-link">non ufficiale / unofficial</span>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Il progetto è costruito su OrchardLinux e Project Cascadia; i risultati e due bug trovati (nome del firmware del touch, modulo Wi-Fi mancante) sono pronti da segnalare upstream. Non è affiliato né approvato da Apple.</p><p><span class="language-label">English</span> The project builds on OrchardLinux and Project Cascadia; the results and two bugs found (touch firmware name, missing Wi-Fi module) are ready to report upstream. It is not affiliated with or endorsed by Apple.</p></div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <span class="prompt" aria-hidden="true">$</span> Linux in RAM su iPad mini 1, senza toccare iOS. / Linux in RAM on the iPad mini 1, iOS left untouched.
+    </footer>
+  </div>
+</body>
+</html>
