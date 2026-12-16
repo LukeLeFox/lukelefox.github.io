@@ -36,16 +36,16 @@
     <section class="disclosure project-summary" aria-labelledby="lazarus-status">
       <div class="disclosure-title" id="lazarus-status">
         <span class="status-dot" aria-hidden="true"></span>
-        sperimentale / experimental · avvia in RAM / boots in RAM
+        sperimentale / experimental · RAM e desktop live / RAM and live desktop
       </div>
       <div class="language-grid">
         <div class="language-block">
           <span class="language-label">Italiano</span>
-          <p>Un iPad mini di prima generazione (iPad2,7, Wi-Fi + Cellular) con iOS 9.3.6 torna utile avviando Linux 6.12 interamente in RAM. Si entra da iOS in kDFU con kloader, poi iBSS/iBEC patchati, m1n1 e il kernel OrchardLinux. iOS e la NAND restano intatti: un riavvio riporta tutto com'era.</p>
+          <p>Un iPad mini di prima generazione (iPad2,7, Wi-Fi + Cellular) con iOS 9.3.6 torna utile avviando Linux 6.12 interamente in RAM. Si entra da iOS in kDFU con kloader, poi iBSS/iBEC patchati, m1n1 e il kernel OrchardLinux. iOS e la NAND restano intatti: un riavvio riporta tutto com'era. Ora gira anche un desktop completo, Omarchy A, letto da un file disco sul PC via USB.</p>
         </div>
         <div class="language-block">
           <span class="language-label">English</span>
-          <p>A first-generation iPad mini (iPad2,7, Wi-Fi + Cellular) on iOS 9.3.6 comes back to life by booting Linux 6.12 entirely in RAM. iOS enters kDFU through kloader, then patched iBSS/iBEC, m1n1 and the OrchardLinux kernel take over. iOS and the NAND stay untouched: one reboot puts everything back.</p>
+          <p>A first-generation iPad mini (iPad2,7, Wi-Fi + Cellular) on iOS 9.3.6 comes back to life by booting Linux 6.12 entirely in RAM. iOS enters kDFU through kloader, then patched iBSS/iBEC, m1n1 and the OrchardLinux kernel take over. iOS and the NAND stay untouched: one reboot puts everything back. A full desktop, Omarchy A, now runs too, read from a disk file on the computer over USB.</p>
         </div>
       </div>
       <div class="project-badges" aria-label="Project technologies">
@@ -56,6 +56,8 @@
         <span class="project-badge">m1n1</span>
         <span class="project-badge">kDFU</span>
         <span class="project-badge">BusyBox</span>
+        <span class="project-badge">Omarchy A</span>
+        <span class="project-badge">labwc</span>
       </div>
       <div class="project-actions">
         <a class="nav-button" href="https://github.com/LukeLeFox/project-lazarus-ipad-mini" target="_blank" rel="noopener"><span aria-hidden="true">./</span>sorgente / source <small>GitHub ↗</small></a>
@@ -107,30 +109,39 @@
           <h2>Test completo / Full test</h2>
           <span class="repo-link">run4–run5 · 16/12/2026</span>
         </div>
-        <div class="project-copy"><p><span class="language-label">Italiano</span> Con un'immagine RAM riproducibile da 3,2 MB funzionano anche: schermo e retroilluminazione verificati a vista, SSH con sola chiave su rete USB, touch con eventi reali, tasti volume e home, Wi-Fi WPA2 a 2,4 e 5 GHz con accesso a internet (circa 31 Mbit/s, grazie a una correzione al driver <code>brcmfmac</code>, confermata da un boot a freddo), Bluetooth, batteria e caricatore, retroilluminazione, accelerometro e scheda audio. Restano da provare WPA3-SAE, la riproduzione audio e l'interruttore laterale.</p><p><span class="language-label">English</span> With a reproducible 3.2 MB RAM image these work too: display and backlight checked by eye, key-only SSH over a USB network, touch with real events, volume and home buttons, WPA2 Wi-Fi on 2.4 and 5 GHz with internet access (about 31 Mbit/s, thanks to a fix to the <code>brcmfmac</code> driver, confirmed from a cold boot), Bluetooth, battery and charger, backlight, accelerometer and the sound card. WPA3-SAE, audio playback and the side switch are still to test.</p></div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Con un'immagine RAM riproducibile da 3,2 MB funzionano anche: schermo e retroilluminazione verificati a vista, SSH con sola chiave su rete USB, touch con eventi reali, tasti volume e home, Wi-Fi WPA2 a 2,4 e 5 GHz con accesso a internet (circa 31 Mbit/s, grazie a una correzione al driver <code>brcmfmac</code>, confermata da un boot a freddo), Bluetooth, batteria e caricatore, retroilluminazione, accelerometro e scheda audio. Provati poi anche la riproduzione audio su entrambi i canali e l'interruttore laterale. Resta da provare WPA3-SAE.</p><p><span class="language-label">English</span> With a reproducible 3.2 MB RAM image these work too: display and backlight checked by eye, key-only SSH over a USB network, touch with real events, volume and home buttons, WPA2 Wi-Fi on 2.4 and 5 GHz with internet access (about 31 Mbit/s, thanks to a fix to the <code>brcmfmac</code> driver, confirmed from a cold boot), Bluetooth, battery and charger, backlight, accelerometer and the sound card. Audio playback on both channels and the side switch were tested afterwards. WPA3-SAE is still to test.</p></div>
       </article>
 
       <article class="item">
         <div class="project-head">
           <span class="project-index">03</span>
-          <h2>Sicurezza e privacy / Safety and privacy</h2>
-          <span class="repo-link">solo RAM / RAM only</span>
+          <h2>Desktop live / Live desktop</h2>
+          <span class="repo-link">run6 · 16/12/2026</span>
         </div>
-        <div class="project-copy"><p><span class="language-label">Italiano</span> Il controller della flash è disattivato nel device tree di test, quindi Linux non vede la NAND. Prima di tutto sono stati salvati un backup e i blob SHSH, che restano privati. Il repository non contiene firmware Apple, identificativi del dispositivo, chiavi private o password.</p><p><span class="language-label">English</span> The flash controller is disabled in the test device tree, so Linux never sees the NAND. A backup and SHSH blobs were saved first and stay private. The repository holds no Apple firmware, device identifiers, private keys or passwords.</p></div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Omarchy A 0.6.2 (Arch Linux ARM, labwc) installato con il CLI Orchard in un file disco sul PC e avviato via USB, con il kernel originale di Orchard. Funzionano desktop, GPU, touch, tastiera a schermo, rotazione automatica e Wi-Fi WPA2 con NetworkManager, senza la nostra patch. Il desktop appare in circa 35 secondi dal kernel. Con 474 MB di RAM, Firefox insieme al desktop rende il sistema inutilizzabile. Il video H.264 in decodifica software è fluido a 240p e al limite a 480p. Il Wi-Fi si perde dopo una sospensione, con un rimedio noto.</p><p><span class="language-label">English</span> Omarchy A 0.6.2 (Arch Linux ARM, labwc) installed by the Orchard CLI into a disk file on the computer and started over USB, on Orchard's stock kernel. The desktop, GPU, touch, on-screen keyboard, auto-rotate and WPA2 Wi-Fi with NetworkManager work, without our patch. The desktop appears about 35 seconds after the kernel starts. With 474 MB of RAM, Firefox next to the desktop makes the system unusable. Software-decoded H.264 video is smooth at 240p and at the limit at 480p. Wi-Fi is lost after a suspend, with a known workaround.</p></div>
       </article>
 
       <article class="item">
         <div class="project-head">
           <span class="project-index">04</span>
+          <h2>Sicurezza e privacy / Safety and privacy</h2>
+          <span class="repo-link">solo RAM / RAM only</span>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Il controller della flash è disattivato nel device tree di test, quindi Linux non vede la NAND. Nel desktop live la NAND è visibile solo in sola lettura e non viene montata: il sistema scrive soltanto nel file disco sul PC. Prima di tutto sono stati salvati un backup e i blob SHSH, che restano privati. Il repository non contiene firmware Apple, identificativi del dispositivo, chiavi private o password.</p><p><span class="language-label">English</span> The flash controller is disabled in the test device tree, so Linux never sees the NAND. In the live desktop the NAND is visible read-only and never mounted: the system writes only to the disk file on the computer. A backup and SHSH blobs were saved first and stay private. The repository holds no Apple firmware, device identifiers, private keys or passwords.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">05</span>
           <h2>Contributi e crediti / Upstream and credits</h2>
           <span class="repo-link">non ufficiale / unofficial</span>
         </div>
-        <div class="project-copy"><p><span class="language-label">Italiano</span> Il progetto è costruito su OrchardLinux e Project Cascadia; i risultati, due bug (nome del firmware del touch, modulo Wi-Fi mancante) e una patch del kernel per il WPA2 su questo chip sono pronti per upstream. Non è affiliato né approvato da Apple.</p><p><span class="language-label">English</span> The project builds on OrchardLinux and Project Cascadia; the results, two bugs (touch firmware name, missing Wi-Fi module) and a kernel patch for WPA2 on this chip are ready to go upstream. It is not affiliated with or endorsed by Apple.</p></div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Il progetto è costruito su OrchardLinux e Project Cascadia; il bug del nome del firmware del touch è già stato corretto upstream, e le segnalazioni per Orchard (report hardware, Wi-Fi dopo la sospensione, lock del kernel) sono pronte, verificate contro i duplicati. Non è affiliato né approvato da Apple.</p><p><span class="language-label">English</span> The project builds on OrchardLinux and Project Cascadia; the touch firmware name bug is already fixed upstream, and the reports for Orchard (hardware report, Wi-Fi after suspend, kernel lock) are ready, checked for duplicates. It is not affiliated with or endorsed by Apple.</p></div>
       </article>
     </main>
 
     <footer class="footer">
-      <span class="prompt" aria-hidden="true">$</span> Linux in RAM su iPad mini 1, senza toccare iOS. / Linux in RAM on the iPad mini 1, iOS left untouched.
+      <span class="prompt" aria-hidden="true">$</span> Linux su iPad mini 1, senza toccare iOS. / Linux on the iPad mini 1, iOS left untouched.
     </footer>
   </div>
 </body>
