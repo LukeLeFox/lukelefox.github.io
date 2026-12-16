@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project Lazarus Droid — Android 16 su iPhone 7 Plus / Android 16 on the iPhone 7 Plus</title>
+  <meta name="description" content="Android 16 avviato su un iPhone 7 Plus (iPhone9,4, D111, Apple A10) con iDroidik e il kernel di Project Sandcastle, con iOS ancora al suo posto. Android 16 booted on an iPhone 7 Plus (iPhone9,4, D111, Apple A10) with iDroidik and the Project Sandcastle kernel, with iOS still in place." />
+  <meta name="keywords" content="Project Lazarus Droid, iPhone 7 Plus Android, iPhone9,4, D111, Apple A10, T8010, iDroidik, Project Sandcastle, checkm8, palera1n, PongoOS, Android 16" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://lukelefox.github.io/project-lazarus-droid/" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=19" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Project Lazarus Droid — Android 16 on the iPhone 7 Plus" />
+  <meta property="og:description" content="Android 16 booted on an iPhone 7 Plus (Apple A10, D111) with iDroidik and the Project Sandcastle kernel: touch, Wi-Fi with internet, persistent data and root over adb." />
+  <meta property="og:url" content="https://lukelefox.github.io/project-lazarus-droid/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Project Lazarus Droid — Android 16 on the iPhone 7 Plus" />
+  <meta name="twitter:description" content="Android 16 booted on an iPhone 7 Plus (Apple A10, D111) with iDroidik and the Project Sandcastle kernel: touch, Wi-Fi with internet, persistent data and root over adb." />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="project-mark" aria-hidden="true">LD</div>
+        <div class="brand-text">
+          <div class="eyebrow">~/lukelefox/project-lazarus-droid</div>
+          <h1>Project Lazarus Droid</h1>
+          <p><span class="prompt" aria-hidden="true">$</span> iPhone 7 Plus · Apple A10 · Android 16 · iDroidik</p>
+        </div>
+      </div>
+      <nav class="topnav" aria-label="Project Lazarus Droid navigation">
+        <a class="nav-button" href="../"><span aria-hidden="true">./</span>home <small>Tech Diary</small></a>
+        <a class="nav-button" href="../project-lazarus-ipad-mini/"><span aria-hidden="true">./</span>lazarus <small>iPad mini</small></a>
+      </nav>
+    </header>
+
+    <section class="disclosure project-summary" aria-labelledby="droid-status">
+      <div class="disclosure-title" id="droid-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        sperimentale / experimental · primo boot / first boot · 16/12/2026
+      </div>
+      <div class="language-grid">
+        <div class="language-block">
+          <span class="language-label">Italiano</span>
+          <p>Un iPhone 7 Plus (iPhone9,4, D111) con iOS 15.8.5 avvia Android 16 sopra il kernel Linux 5.4 di Project Sandcastle, con le immagini di iDroidik. iDroidik dichiara solo l'iPhone 7 normale: per quanto ne sappiamo, questa è la prima prova documentata su un 7 Plus. Funzionano touch, Wi-Fi con internet, dati persistenti, tutti i 3 GB di RAM e root via adb. Il boot passa da checkm8 a ogni avvio. iOS resta al suo posto e continua ad avviarsi.</p>
+        </div>
+        <div class="language-block">
+          <span class="language-label">English</span>
+          <p>An iPhone 7 Plus (iPhone9,4, D111) on iOS 15.8.5 boots Android 16 on top of the Project Sandcastle Linux 5.4 kernel, with iDroidik's images. iDroidik only claims the regular iPhone 7: as far as we know, this is the first documented run on a 7 Plus. Touch, Wi-Fi with internet, persistent data, all 3 GB of RAM and root over adb work. Each boot goes through checkm8. iOS stays in place and keeps booting.</p>
+        </div>
+      </div>
+      <div class="project-badges" aria-label="Project technologies">
+        <span class="project-badge">Apple A10</span>
+        <span class="project-badge">ARM64</span>
+        <span class="project-badge">Android 16</span>
+        <span class="project-badge">Linux 5.4</span>
+        <span class="project-badge">iDroidik</span>
+        <span class="project-badge">Sandcastle</span>
+        <span class="project-badge">checkm8</span>
+        <span class="project-badge">PongoOS</span>
+        <span class="project-badge">palera1n</span>
+      </div>
+      <div class="project-actions">
+        <a class="nav-button" href="https://github.com/LukeLeFox/project-lazarus-droid" target="_blank" rel="noopener"><span aria-hidden="true">./</span>sorgente / source <small>GitHub ↗</small></a>
+        <a class="nav-button" href="https://github.com/LukeLeFox/project-lazarus-droid/blob/main/docs/REPORT.md" target="_blank" rel="noopener"><span aria-hidden="true">./</span>diario / log <small>REPORT ↗</small></a>
+        <a class="nav-button" href="https://github.com/Aisamo-fi/iDroidik" target="_blank" rel="noopener"><span aria-hidden="true">./</span>upstream <small>iDroidik ↗</small></a>
+      </div>
+    </section>
+
+    <div class="section-title"><span>01</span> Panoramica / Project overview</div>
+
+    <main class="list">
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">01</span>
+          <h2>Cosa funziona / What works</h2>
+          <span class="repo-link">primo boot / first boot · 16/12/2026</span>
+        </div>
+        <div class="language-grid">
+          <div class="language-block">
+            <span class="language-label">Italiano</span>
+            <ul class="project-list">
+              <li>Android 16 (SDK 36) fino al desktop, kernel <code>5.4.14-crlm</code></li>
+              <li>Device tree <code>D111</code> scelto in automatico dal <code>dtbpack</code> di Sandcastle</li>
+              <li>3 GB di RAM (il 7 ne ha 2), schermo 1080×1920 disegnato a 450×800</li>
+              <li>Touch con <code>hx-touchd</code> e il firmware <code>D11.mtprops</code> preso dall'iOS del telefono</li>
+              <li>Wi-Fi BCM4355 a 2,4 e 5 GHz, WPA2, internet e navigazione con WebView</li>
+              <li><code>/data</code> persistente da 5 GB e root via adb (<code>uid=0</code>)</li>
+            </ul>
+          </div>
+          <div class="language-block">
+            <span class="language-label">English</span>
+            <ul class="project-list">
+              <li>Android 16 (SDK 36) up to the desktop, kernel <code>5.4.14-crlm</code></li>
+              <li><code>D111</code> device tree picked automatically from Sandcastle's <code>dtbpack</code></li>
+              <li>3 GB of RAM (the 7 has 2), 1080×1920 panel rendered at 450×800</li>
+              <li>Touch through <code>hx-touchd</code> with <code>D11.mtprops</code> taken from the phone's own iOS</li>
+              <li>BCM4355 Wi-Fi on 2.4 and 5 GHz, WPA2, internet and WebView browsing</li>
+              <li>5 GB persistent <code>/data</code> and root over adb (<code>uid=0</code>)</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">02</span>
+          <h2>Cosa è servito / What it took</h2>
+          <span class="repo-link">4 patch / 4 patches</span>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Kernel, device tree e immagine Android di iDroidik funzionano senza modifiche: il pack di Sandcastle contiene già il device tree del 7 Plus e la partizione vendor elenca già il suo firmware touch. Sono servite quattro piccole patch agli script: il controllo del modello, il supporto a un host Linux, l'accesso SSH con chiave e due correzioni per l'iOS rootful di palera1n (manca <code>awk</code> e il volume appare sotto <code>/private/var</code>). checkm8 non funziona sul nostro PC AMD Ryzen, quindi l'exploit e l'avvio di Android passano da un Mac M1, mentre Linux fa la configurazione via SSH e adb.</p><p><span class="language-label">English</span> iDroidik's kernel, device tree and Android image work unchanged: the Sandcastle pack already holds the 7 Plus device tree and the vendor partition already lists its touch firmware. Four small script patches were needed: the model check, Linux host support, key-based SSH, and two fixes for palera1n's rootful iOS (no <code>awk</code>, and the volume shows up under <code>/private/var</code>). checkm8 does not work on our AMD Ryzen PC, so the exploit and the Android boot go through an M1 Mac, while Linux does the SSH setup and adb.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">03</span>
+          <h2>Limiti / Limits</h2>
+          <span class="repo-link">tethered</span>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Ogni avvio di Android richiede il computer e la modalità DFU. Il rendering è tutto software, quindi l'interfaccia è usabile ma non veloce. Come su iDroidik, non funzionano audio, fotocamera, rete cellulare, Bluetooth e accelerazione grafica. Il firmware Wi-Fi va in crash al primo caricamento e il driver riprova da solo. Restano da provare la persistenza dopo un riavvio e il ritorno a iOS.</p><p><span class="language-label">English</span> Every Android boot needs the computer and DFU mode. Rendering is all software, so the UI is usable but not fast. As on iDroidik, audio, camera, cellular, Bluetooth and GPU acceleration do not work. The Wi-Fi firmware crashes on its first load and the driver retries by itself. Persistence across a reboot and going back to iOS are still to test.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">04</span>
+          <h2>Sicurezza e privacy / Safety and privacy</h2>
+          <span class="repo-link">iOS intatto / iOS kept</span>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Prima di qualsiasi scrittura è stato fatto e verificato un backup locale completo. Su iOS sono stati scritti solo un fakefs parziale (palera1n), un volume APFS "Android" con l'immagine, il firmware copiato dallo stesso telefono e i dati persistenti, e una chiave SSH dedicata. Il driver APFS di Android è in sola lettura. Questa è una build di sviluppo, con adb root e SELinux permissive: va usata solo su una rete fidata e senza account personali. Il repository non contiene firmware Apple, identificativi del dispositivo, chiavi private o password.</p><p><span class="language-label">English</span> A full local backup was taken and verified before any write. Only a partial fakefs (palera1n), one APFS volume named "Android" with the image, firmware copied from the same phone and the persistent data, and a dedicated SSH key were written on iOS. Android's APFS driver is read-only. This is a development build with adb root and permissive SELinux: use it only on a trusted network and with no personal accounts. The repository holds no Apple firmware, device identifiers, private keys or passwords.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">05</span>
+          <h2>Crediti / Credits</h2>
+          <span class="repo-link">non ufficiale / unofficial</span>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Costruito su iDroidik, Project Sandcastle (Corellium), PongoOS e checkra1n, palera1n, TrebleDroid e AOSP. HoolockLinux è servito per confrontare il device tree del D111. Non è affiliato né approvato da Apple.</p><p><span class="language-label">English</span> Built on iDroidik, Project Sandcastle (Corellium), PongoOS and checkra1n, palera1n, TrebleDroid and AOSP. HoolockLinux helped cross-check the D111 device tree. Not affiliated with or endorsed by Apple.</p></div>
+      </article>
+    </main>
+
+    <div class="section-title"><span>02</span> Schermate / Screenshots</div>
+
+    <section class="screenshot-gallery" aria-label="Schermate Project Lazarus Droid / Project Lazarus Droid screenshots">
+      <a class="screenshot-card" href="https://raw.githubusercontent.com/LukeLeFox/project-lazarus-droid/main/docs/img/android16-d111-webview.png" target="_blank" rel="noopener">
+        <img src="https://raw.githubusercontent.com/LukeLeFox/project-lazarus-droid/main/docs/img/android16-d111-webview.png" alt="Android 16 su iPhone 7 Plus: WebView carica example.com" loading="lazy" decoding="async" />
+        <span>Navigazione con WebView / WebView browsing</span>
+      </a>
+    </section>
+
+    <footer class="footer">
+      <span class="prompt" aria-hidden="true">$</span> Android su iPhone 7 Plus, con iOS al suo posto. / Android on the iPhone 7 Plus, with iOS still in place.
+    </footer>
+  </div>
+</body>
+</html>
