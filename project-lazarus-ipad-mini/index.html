@@ -4,18 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Project Lazarus — Linux in RAM su iPad mini 1 / Linux in RAM on the iPad mini 1</title>
-  <meta name="description" content="Linux 6.12 avviato in RAM su un iPad mini di prima generazione (A5, P107) senza toccare iOS né la NAND. Linux 6.12 booted in RAM on a first-generation iPad mini (A5, P107) without touching iOS or the NAND." />
+  <meta name="description" content="Linux 6.12 avviato in RAM su un iPad mini di prima generazione (A5, P107) senza modificare la NAND né il sistema iOS. Linux 6.12 booted in RAM on a first-generation iPad mini (A5, P107) without changing the NAND or the iOS system." />
   <meta name="keywords" content="Project Lazarus, iPad mini Linux, iPad2,7, P107, Apple A5, S5L8942X, OrchardLinux, m1n1, kloader, kDFU, iocaste" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://lukelefox.github.io/project-lazarus-ipad-mini/" />
   <link rel="stylesheet" href="../assets/css/style.css?v=19" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Project Lazarus — Linux in RAM on the iPad mini 1" />
-  <meta property="og:description" content="Linux 6.12 booted in RAM on a first-generation iPad mini (Apple A5, P107) through kDFU, m1n1 and OrchardLinux, without touching iOS or the NAND." />
+  <meta property="og:description" content="Linux 6.12 booted in RAM on a first-generation iPad mini (Apple A5, P107) through kDFU, m1n1 and OrchardLinux, without changing the NAND or the iOS system." />
   <meta property="og:url" content="https://lukelefox.github.io/project-lazarus-ipad-mini/" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Project Lazarus — Linux in RAM on the iPad mini 1" />
-  <meta name="twitter:description" content="Linux 6.12 booted in RAM on a first-generation iPad mini (Apple A5, P107) through kDFU, m1n1 and OrchardLinux, without touching iOS or the NAND." />
+  <meta name="twitter:description" content="Linux 6.12 booted in RAM on a first-generation iPad mini (Apple A5, P107) through kDFU, m1n1 and OrchardLinux, without changing the NAND or the iOS system." />
 </head>
 <body>
   <div class="container">
@@ -41,11 +41,11 @@
       <div class="language-grid">
         <div class="language-block">
           <span class="language-label">Italiano</span>
-          <p>Un iPad mini di prima generazione (iPad2,7, Wi-Fi + Cellular) con iOS 9.3.6 torna utile avviando Linux 6.12 interamente in RAM. Si entra da iOS in kDFU con kloader, poi iBSS/iBEC patchati, m1n1 e il kernel OrchardLinux. iOS e la NAND restano intatti: un riavvio riporta tutto com'era. Ora gira anche un desktop completo, Omarchy A, letto da un file disco sul PC via USB.</p>
+          <p>Un iPad mini di prima generazione (iPad2,7, Wi-Fi + Cellular) con iOS 9.3.6 torna utile avviando Linux 6.12 interamente in RAM. Si entra da iOS in kDFU con kloader, poi iBSS/iBEC patchati, m1n1 e il kernel OrchardLinux. La NAND e il sistema iOS restano intatti (su iOS vengono scritte solo la chiave SSH e una cartella temporanea): un riavvio riporta tutto com'era. Ora gira anche un desktop completo, Omarchy A, letto da un file disco sul PC via USB.</p>
         </div>
         <div class="language-block">
           <span class="language-label">English</span>
-          <p>A first-generation iPad mini (iPad2,7, Wi-Fi + Cellular) on iOS 9.3.6 comes back to life by booting Linux 6.12 entirely in RAM. iOS enters kDFU through kloader, then patched iBSS/iBEC, m1n1 and the OrchardLinux kernel take over. iOS and the NAND stay untouched: one reboot puts everything back. A full desktop, Omarchy A, now runs too, read from a disk file on the computer over USB.</p>
+          <p>A first-generation iPad mini (iPad2,7, Wi-Fi + Cellular) on iOS 9.3.6 comes back to life by booting Linux 6.12 entirely in RAM. iOS enters kDFU through kloader, then patched iBSS/iBEC, m1n1 and the OrchardLinux kernel take over. The NAND and the iOS system stay intact (only the SSH key and a temporary folder are written on iOS): one reboot puts everything back. A full desktop, Omarchy A, now runs too, read from a disk file on the computer over USB.</p>
         </div>
       </div>
       <div class="project-badges" aria-label="Project technologies">
@@ -127,7 +127,7 @@
           <h2>Sicurezza e privacy / Safety and privacy</h2>
           <span class="repo-link">solo RAM / RAM only</span>
         </div>
-        <div class="project-copy"><p><span class="language-label">Italiano</span> Il controller della flash è disattivato nel device tree di test, quindi Linux non vede la NAND. Nel desktop live la NAND è visibile solo in sola lettura e non viene montata: il sistema scrive soltanto nel file disco sul PC. Prima di tutto sono stati salvati un backup e i blob SHSH, che restano privati. Il repository non contiene firmware Apple, identificativi del dispositivo, chiavi private o password.</p><p><span class="language-label">English</span> The flash controller is disabled in the test device tree, so Linux never sees the NAND. In the live desktop the NAND is visible read-only and never mounted: the system writes only to the disk file on the computer. A backup and SHSH blobs were saved first and stay private. The repository holds no Apple firmware, device identifiers, private keys or passwords.</p></div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Il controller della flash è disattivato nel device tree di test, quindi Linux non vede la NAND. Nel desktop live la NAND è visibile solo in sola lettura e non viene montata: il sistema scrive soltanto nel file disco sul PC. Su iOS sono state scritte solo due cose: una riga in <code>authorized_keys</code> di root (la chiave SSH dedicata, aggiunta dal proprietario) e la cartella temporanea <code>/tmp/orchard-kdfu</code> con kloader e l'iBSS patchato. Prima di tutto sono stati salvati un backup e i blob SHSH, che restano privati. Il repository non contiene firmware Apple, identificativi del dispositivo, chiavi private o password.</p><p><span class="language-label">English</span> The flash controller is disabled in the test device tree, so Linux never sees the NAND. In the live desktop the NAND is visible read-only and never mounted: the system writes only to the disk file on the computer. Only two things were written on iOS: one line in root's <code>authorized_keys</code> (the dedicated SSH key, added by the owner) and the temporary folder <code>/tmp/orchard-kdfu</code> holding kloader and the patched iBSS. A backup and SHSH blobs were saved first and stay private. The repository holds no Apple firmware, device identifiers, private keys or passwords.</p></div>
       </article>
 
       <article class="item">
@@ -141,7 +141,7 @@
     </main>
 
     <footer class="footer">
-      <span class="prompt" aria-hidden="true">$</span> Linux su iPad mini 1, senza toccare iOS. / Linux on the iPad mini 1, iOS left untouched.
+      <span class="prompt" aria-hidden="true">$</span> Linux su iPad mini 1, con iOS al suo posto. / Linux on the iPad mini 1, with iOS still in place.
     </footer>
   </div>
 </body>
