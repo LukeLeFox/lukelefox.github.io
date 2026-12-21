@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>FireTV Sheldon Lineage fixes — Telecomando Amazon e controllo TV su LineageOS 18.1 / Amazon remote and TV control on LineageOS 18.1</title>
-  <meta name="description" content="Fire TV Stick Lite (sheldon) con LineageOS 18.1: fix per il telecomando Amazon che non si riconnette dopo il riavvio e app TV IR Control per accendere la TV e regolarne volume e muto via IR, come su FireOS. Fire TV Stick Lite (sheldon) on LineageOS 18.1: fix for the Amazon remote that never reconnects after a reboot, and the TV IR Control app to drive the TV power, volume and mute over IR, as on FireOS." />
+  <meta name="description" content="Fire TV Stick Lite (sheldon) con LineageOS 18.1: fix per il telecomando Amazon che non si riconnette dopo il riavvio e app TV IR Control per accendere la TV e regolarne volume e muto via IR, come su FireOS. Fire TV Stick Lite (sheldon) on LineageOS 18.1: fix for the Amazon remote that never reconnects after a reboot, the TV IR Control app to drive the TV power, volume and mute over IR, as on FireOS, and a zip that closes adb over the network." />
   <meta name="keywords" content="Fire TV Stick Lite, sheldon, LineageOS 18.1, Amazon remote, P4C6EN, IR, infrared, TV control, Flipper-IRDB, Bluetooth LE, RPA, LE privacy, libbluetooth.so, TWRP, kamakiri, amonet" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://lukelefox.github.io/firetv-sheldon-lineage-fixes/" />
@@ -36,7 +36,7 @@
     <section class="disclosure project-summary" aria-labelledby="sheldon-status">
       <div class="disclosure-title" id="sheldon-status">
         <span class="status-dot" aria-hidden="true"></span>
-        v2.1 · funziona / works · 21/12/2026
+        v2.2 · funziona / works · 21/12/2026
       </div>
       <div class="language-grid">
         <div class="language-block">
@@ -192,9 +192,29 @@
         <div class="project-copy"><p><span class="language-label">Italiano</span> Il database è dentro l'app, quindi funziona anche senza rete. Il tasto <em>Aggiorna database</em> scarica la versione più recente, che una GitHub Action ricostruisce ogni settimana da Flipper-IRDB. I segnali sono codificati con le stesse regole del Flipper Zero; il compilatore della tabella è verificato byte per byte su una tabella che comanda davvero una TV LG.</p><p><span class="language-label">English</span> The database is inside the app, so it works offline. The <em>Update database</em> button downloads the latest version, which a GitHub Action rebuilds every week from Flipper-IRDB. Signals are encoded with the Flipper Zero's rules; the table compiler is checked byte for byte against a table that really drives an LG TV.</p></div>
       </article>
 
+    </main>
+
+    <div class="section-title"><span>03</span> Blocco di adb / adb lockdown</div>
+
+    <main class="list">
       <article class="item">
         <div class="project-head">
           <span class="project-index">09</span>
+          <h2>adb chiuso / adb closed</h2>
+          <span class="repo-link">TWRP zip</span>
+        </div>
+        <div class="profile-terminal">
+          <div><span class="terminal-key">$</span><span class="terminal-equals"></span><span class="terminal-value">adb push ~/.android/adbkey.pub /tmp/adb_keys</span></div>
+          <div><span class="terminal-key">$</span><span class="terminal-equals"></span><span class="terminal-value">adb shell twrp install /tmp/sheldon-adb-lockdown-install.zip</span></div>
+          <div><span class="terminal-key">service.adb.tcp.port</span><span class="terminal-equals">=</span><span class="terminal-value">5555 → (off)</span></div>
+          <div><span class="terminal-key">ro.adb.secure</span><span class="terminal-equals">=</span><span class="terminal-value">0 → 1</span></div>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Questa ROM apre adb in rete sulla porta 5555 a ogni avvio, senza chiedere autorizzazione: chiunque sia sulla stessa Wi-Fi può aprire una shell sulla Fire TV. Spegnerlo dalle impostazioni non dura, perché il valore è scritto in <code>/vendor/build.prop</code> e <code>/system/build.prop</code>. Lo zip TWRP lo commenta in entrambi (adb resta via USB) e, se prima carichi la chiave adb del tuo PC, attiva l'autorizzazione: un PC nuovo va consentito sulla TV. Controlla lo SHA-256 dei file, tiene una copia degli originali e si toglie con lo zip di disinstallazione. Restano i limiti della build (patch di settembre 2022, SELinux permissive, dati non cifrati): meglio usarla con account di streaming e un account Google dedicato.</p><p><span class="language-label">English</span> This ROM opens adb over the network on port 5555 at every boot, with no authorization: anyone on the same Wi-Fi can get a shell on the Fire TV. Turning it off in the settings does not last, because the value is written into <code>/vendor/build.prop</code> and <code>/system/build.prop</code>. The TWRP zip comments it out in both (adb stays on USB) and, if you push your PC's adb key first, turns on authorization: a new PC must be allowed on the TV. It checks the files' SHA-256, keeps a copy of the originals and comes off with the uninstall zip. The build's limits remain (September 2022 patches, SELinux permissive, unencrypted data): use it with streaming accounts and a dedicated Google account.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">10</span>
           <h2>Crediti / Credits</h2>
           <span class="repo-link">non ufficiale / unofficial</span>
         </div>
