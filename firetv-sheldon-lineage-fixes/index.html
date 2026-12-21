@@ -36,7 +36,7 @@
     <section class="disclosure project-summary" aria-labelledby="sheldon-status">
       <div class="disclosure-title" id="sheldon-status">
         <span class="status-dot" aria-hidden="true"></span>
-        v2.0 · funziona / works · 21/12/2026
+        v2.1 · funziona / works · 21/12/2026
       </div>
       <div class="language-grid">
         <div class="language-block">
@@ -169,11 +169,12 @@
         </div>
         <div class="profile-terminal">
           <div><span class="terminal-key">$</span><span class="terminal-equals"></span><span class="terminal-value">adb install tv-ir-control.apk</span></div>
-          <div><span class="terminal-key">1</span><span class="terminal-equals">→</span><span class="terminal-value">marca TV / TV brand</span></div>
-          <div><span class="terminal-key">2</span><span class="terminal-equals">→</span><span class="terminal-value">Prova Vol + / Test Vol +</span></div>
-          <div><span class="terminal-key">3</span><span class="terminal-equals">→</span><span class="terminal-value">Funziona: salva / It works: save</span></div>
+          <div><span class="terminal-key">guidato</span><span class="terminal-equals">=</span><span class="terminal-value">marca → Vol+ · Vol− · Muto → salva → tasto Power</span></div>
+          <div><span class="terminal-key">guided</span><span class="terminal-equals">=</span><span class="terminal-value">brand → Vol+ · Vol− · Mute → save → Power key</span></div>
+          <div><span class="terminal-key">manuale</span><span class="terminal-equals">=</span><span class="terminal-value">sfoglia i codici / browse the codes</span></div>
+          <div><span class="terminal-key">pulisci</span><span class="terminal-equals">=</span><span class="terminal-value">via il profilo TV / clear the TV profile</span></div>
         </div>
-        <div class="project-copy"><p><span class="language-label">Italiano</span> Scegli la marca, punta il telecomando verso la TV e premi <em>Prova Vol +</em>: il telecomando invia solo quel codice, senza salvare nulla. Se il volume sale premi <em>Funziona</em>, altrimenti passa al codice successivo. Serve il telecomando associato (con il fix qui sopra), niente root.</p><p><span class="language-label">English</span> Pick the brand, point the remote at the TV and press <em>Test Vol +</em>: the remote sends that one code and saves nothing. If the volume goes up press <em>It works</em>, otherwise move to the next code. The remote must be paired (with the fix above); no root needed.</p></div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> La home mostra il profilo TV caricato sul telecomando. Il <em>setup guidato</em> (consigliato) invia Vol+, Vol− e Muto uno alla volta e chiede se la TV ha reagito; un "no" passa al codice successivo. Quando funzionano salva il codice e ti fa provare il vero tasto Power del telecomando, perché spegnere la TV manda la Fire TV in standby. Il <em>setup manuale</em> lascia sfogliare i codici, e <em>Pulisci profilo TV</em> riporta Power, volume e muto alla Fire TV senza toccare l'associazione. Il log in tempo reale si apre solo su richiesta. L'app è in italiano, inglese, tedesco, francese e spagnolo. Serve il telecomando associato (con il fix qui sopra), niente root.</p><p><span class="language-label">English</span> The home screen shows the TV profile loaded on the remote. The <em>guided setup</em> (recommended) sends Vol+, Vol− and Mute one at a time and asks whether the TV reacted; a "no" moves to the next code. When they work it saves the code and has you try the remote's real Power key, because switching the TV off puts the Fire TV in standby. The <em>manual setup</em> lets you browse the codes, and <em>Clear the TV profile</em> gives Power, volume and mute back to the Fire TV without touching the pairing. The live log opens only on request. The app speaks English, Italian, German, French and Spanish. The remote must be paired (with the fix above); no root needed.</p></div>
       </article>
 
       <article class="item">
