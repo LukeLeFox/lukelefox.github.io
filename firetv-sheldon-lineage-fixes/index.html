@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FireTV Sheldon Lineage fixes — Telecomando Amazon e controllo TV su LineageOS 18.1 / Amazon remote and TV control on LineageOS 18.1</title>
+  <meta name="description" content="Fire TV Stick Lite (sheldon) con LineageOS 18.1: fix per il telecomando Amazon che non si riconnette dopo il riavvio e app TV IR Control per accendere la TV e regolarne volume e muto via IR, come su FireOS. Fire TV Stick Lite (sheldon) on LineageOS 18.1: fix for the Amazon remote that never reconnects after a reboot, and the TV IR Control app to drive the TV power, volume and mute over IR, as on FireOS." />
+  <meta name="keywords" content="Fire TV Stick Lite, sheldon, LineageOS 18.1, Amazon remote, P4C6EN, IR, infrared, TV control, Flipper-IRDB, Bluetooth LE, RPA, LE privacy, libbluetooth.so, TWRP, kamakiri, amonet" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://lukelefox.github.io/firetv-sheldon-lineage-fixes/" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=19" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="FireTV Sheldon Lineage fixes — Amazon remote and TV control on LineageOS 18.1" />
+  <meta property="og:description" content="A 6-byte Bluetooth LE patch makes the Amazon remote reconnect after every reboot, and the TV IR Control app makes it drive the TV over IR: power, volume, mute." />
+  <meta property="og:url" content="https://lukelefox.github.io/firetv-sheldon-lineage-fixes/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="FireTV Sheldon Lineage fixes — Amazon remote and TV control on LineageOS 18.1" />
+  <meta name="twitter:description" content="A 6-byte Bluetooth LE patch makes the Amazon remote reconnect after every reboot, and the TV IR Control app makes it drive the TV over IR: power, volume, mute." />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="project-mark" aria-hidden="true">TV</div>
+        <div class="brand-text">
+          <div class="eyebrow">~/lukelefox/firetv-sheldon-lineage-fixes</div>
+          <h1>FireTV Sheldon Lineage fixes</h1>
+          <p><span class="prompt" aria-hidden="true">$</span> Fire TV Stick Lite · LineageOS 18.1 · Bluetooth LE · IR · TWRP</p>
+        </div>
+      </div>
+      <nav class="topnav" aria-label="FireTV Sheldon Lineage fixes navigation">
+        <a class="nav-button" href="../"><span aria-hidden="true">./</span>home <small>Tech Diary</small></a>
+      </nav>
+    </header>
+
+    <section class="disclosure project-summary" aria-labelledby="sheldon-status">
+      <div class="disclosure-title" id="sheldon-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        v2.0 · funziona / works · 21/12/2026
+      </div>
+      <div class="language-grid">
+        <div class="language-block">
+          <span class="language-label">Italiano</span>
+          <p>Su una Fire TV Stick Lite (sheldon) sbloccata con LineageOS 18.1, il telecomando Amazon si accoppia, funziona per qualche minuto e poi, dopo un riavvio, non si riconnette più. La causa è l'indirizzo Bluetooth casuale della Fire TV, che cambia a ogni avvio: il telecomando accetta solo quello visto al pairing. Una patch di 6 byte allo stack Bluetooth fa usare sempre l'indirizzo pubblico, e il telecomando si riconnette da solo a ogni riavvio. La seconda parte, l'app TV IR Control, rimette quello che FireOS fa e LineageOS no: il telecomando accende e spegne la TV e ne regola volume e muto via infrarossi, con 387 codici TV di 118 marche.</p>
+        </div>
+        <div class="language-block">
+          <span class="language-label">English</span>
+          <p>On an unlocked Fire TV Stick Lite (sheldon) running LineageOS 18.1, the Amazon remote pairs, works for a few minutes and then never reconnects after a reboot. The cause is the Fire TV's random Bluetooth address, which changes at every boot: the remote only accepts the one it saw while pairing. A 6-byte patch to the Bluetooth stack makes it always use the public address, and the remote reconnects by itself on every reboot. The second part, the TV IR Control app, brings back what FireOS does and LineageOS does not: the remote turns the TV on and off and sets its volume and mute over infrared, with 387 TV codes from 118 brands.</p>
+        </div>
+      </div>
+      <div class="project-badges" aria-label="Project technologies">
+        <span class="project-badge">Fire TV Stick Lite</span>
+        <span class="project-badge">sheldon</span>
+        <span class="project-badge">LineageOS 18.1</span>
+        <span class="project-badge">Bluetooth LE</span>
+        <span class="project-badge">ARM Thumb-2</span>
+        <span class="project-badge">TWRP</span>
+        <span class="project-badge">IR</span>
+        <span class="project-badge">Flipper-IRDB</span>
+        <span class="project-badge">Android app</span>
+        <span class="project-badge">amonet</span>
+        <span class="project-badge">MIT</span>
+      </div>
+      <div class="project-actions">
+        <a class="nav-button" href="https://github.com/LukeLeFox/firetv-sheldon-lineage-fixes/releases/latest"><span aria-hidden="true">↓</span>scarica / download <small>zip TWRP · APK</small></a>
+        <a class="nav-button" href="https://github.com/LukeLeFox/firetv-sheldon-lineage-fixes#readme" target="_blank" rel="noopener"><span aria-hidden="true">./</span>guida / guide <small>README ↗</small></a>
+        <a class="nav-button" href="https://github.com/LukeLeFox/firetv-sheldon-lineage-fixes" target="_blank" rel="noopener"><span aria-hidden="true">./</span>sorgente / source <small>GitHub ↗</small></a>
+      </div>
+    </section>
+
+    <div class="section-title"><span>01</span> Fix del telecomando / Remote reconnect fix</div>
+
+    <main class="list">
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">01</span>
+          <h2>Il problema / The problem</h2>
+          <span class="repo-link">HCI 0x3E</span>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Android usa per il Bluetooth LE un indirizzo privato risolvibile (RPA), che cambia a ogni riavvio e circa ogni 15 minuti. Una periferica corretta salva l'IRK dell'host e riconosce i nuovi indirizzi. Il telecomando Amazon (provato con il P4C6EN) no: dopo il cambio di indirizzo ogni tentativo della Fire TV finisce con l'errore <code>0x3E</code>, centinaia di volte di fila, mentre il telecomando continua a farsi vedere. Le catture btsnoop lo mostrano: stesso telecomando, stesse chiavi, cambia solo l'indirizzo della Fire TV. FireOS non usa la privacy LE, quindi lì il problema non c'è.</p><p><span class="language-label">English</span> Android uses a Resolvable Private Address (RPA) for Bluetooth LE, which changes at every reboot and about every 15 minutes. A correct peripheral stores the host's IRK and resolves new addresses. The Amazon remote (tested with the P4C6EN) does not: once the address changes, every attempt from the Fire TV ends with error <code>0x3E</code>, hundreds of times in a row, while the remote keeps advertising. The btsnoop captures show it: same remote, same keys, only the Fire TV's address changes. FireOS does not use LE privacy, so the problem never shows up there.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">02</span>
+          <h2>La patch / The patch</h2>
+          <span class="repo-link">2 istruzioni / 2 instructions</span>
+        </div>
+        <div class="language-grid">
+          <div class="language-block">
+            <span class="language-label">Italiano</span>
+            <ul class="project-list">
+              <li><code>BTM_BleConfigPrivacy()</code>: <code>cbz r4</code> diventa <code>b</code>, quindi sempre il ramo "privacy disattivata" e indirizzo pubblico</li>
+              <li><code>btm_ble_start_auto_conn()</code>: <code>orr.w r0, r8, #2</code> diventa <code>mov.w r0, r8</code>, quindi il chip non genera più un RPA per le connessioni in background</li>
+              <li>La prima da sola non basta: dopo il riavvio la resolving list è caricata e lo stack aggiunge il bit <code>0x02</code></li>
+            </ul>
+          </div>
+          <div class="language-block">
+            <span class="language-label">English</span>
+            <ul class="project-list">
+              <li><code>BTM_BleConfigPrivacy()</code>: <code>cbz r4</code> becomes <code>b</code>, so always the "privacy off" branch and the public address</li>
+              <li><code>btm_ble_start_auto_conn()</code>: <code>orr.w r0, r8, #2</code> becomes <code>mov.w r0, r8</code>, so the controller no longer generates an RPA for background connections</li>
+              <li>The first one alone is not enough: after a reboot the resolving list is loaded and the stack adds bit <code>0x02</code></li>
+            </ul>
+          </div>
+        </div>
+        <div class="profile-terminal">
+          <div><span class="terminal-key">target</span><span class="terminal-equals">=</span><span class="terminal-value">lineage-18.1-20220925-UNOFFICIAL-sheldon</span></div>
+          <div><span class="terminal-key">file</span><span class="terminal-equals">=</span><span class="terminal-value">/system/lib/libbluetooth.so</span></div>
+          <div><span class="terminal-key">patch_1</span><span class="terminal-equals">=</span><span class="terminal-value">0x1d88a0  2c b3 → 25 e0</span></div>
+          <div><span class="terminal-key">patch_2</span><span class="terminal-equals">=</span><span class="terminal-value">0x1d727e  48 f0 02 00 → 4f ea 08 00</span></div>
+          <div><span class="terminal-key">sha256_orig</span><span class="terminal-equals">=</span><span class="terminal-value">35f1c9e8…2b656f0d5</span></div>
+          <div><span class="terminal-key">sha256_patched</span><span class="terminal-equals">=</span><span class="terminal-value">6dcb1779…19ace3f8fd27</span></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">03</span>
+          <h2>Installazione / Install</h2>
+          <span class="repo-link">TWRP</span>
+        </div>
+        <div class="profile-terminal">
+          <div><span class="terminal-key">$</span><span class="terminal-equals"></span><span class="terminal-value">adb reboot recovery</span></div>
+          <div><span class="terminal-key">$</span><span class="terminal-equals"></span><span class="terminal-value">adb push sheldon-remote-fix-install.zip /tmp/</span></div>
+          <div><span class="terminal-key">$</span><span class="terminal-equals"></span><span class="terminal-value">adb shell twrp install /tmp/sheldon-remote-fix-install.zip</span></div>
+          <div><span class="terminal-key">$</span><span class="terminal-equals"></span><span class="terminal-value">adb reboot</span></div>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Lo zip non contiene file di LineageOS: verifica lo SHA-256 della libreria presente, prepara la copia patchata in <code>/tmp</code>, la controlla, salva <code>libbluetooth.so.orig</code> e solo allora la scrive. Su qualsiasi altra build non tocca nulla. Dopo il riavvio va rifatto il pairing: togli il telecomando dai dispositivi associati, resettalo (Sinistra + Menu + Indietro per 12 s, poi batterie fuori per un minuto) e tieni premuto Home nella schermata "Aggiungi accessorio". Lo zip di disinstallazione rimette l'originale. Passaggi completi nel <a class="project-link" href="https://github.com/LukeLeFox/firetv-sheldon-lineage-fixes#italiano" target="_blank" rel="noopener">README ↗</a>.</p><p><span class="language-label">English</span> The zip ships no LineageOS files: it checks the SHA-256 of the library on the device, builds the patched copy in <code>/tmp</code>, verifies it, saves <code>libbluetooth.so.orig</code> and only then writes it. On any other build it touches nothing. After the reboot, pair the remote again: remove it from the paired devices, reset it (Left + Menu + Back for 12 s, then batteries out for a minute) and hold Home on the "Add accessory" screen. The uninstall zip puts the original back. Full steps in the <a class="project-link" href="https://github.com/LukeLeFox/firetv-sheldon-lineage-fixes#english" target="_blank" rel="noopener">README ↗</a>.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">04</span>
+          <h2>Testato / Tested</h2>
+          <span class="repo-link">5 riavvii / 5 reboots</span>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Fire TV Stick Lite (sheldon), TWRP 3.6.1_9-0 con amonet, LineageOS 18.1-20220925-UNOFFICIAL-sheldon, telecomando P4C6EN. Zip provati sul dispositivo in tutte le combinazioni: installazione, seconda installazione (nessuna modifica), disinstallazione e reinstallazione. In cinque riavvii il telecomando si è riconnesso da solo, di solito in pochi secondi, senza crash dello stack Bluetooth.</p><p><span class="language-label">English</span> Fire TV Stick Lite (sheldon), TWRP 3.6.1_9-0 with amonet, LineageOS 18.1-20220925-UNOFFICIAL-sheldon, P4C6EN remote. Zips tested on the device in every order: install, second install (no change), uninstall and reinstall. Over five reboots the remote reconnected by itself, usually within seconds, with no Bluetooth stack crashes.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">05</span>
+          <h2>Cosa non fare / What not to do</h2>
+          <span class="repo-link">Magisk · LOS 20</span>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Il primo tentativo è stato con un modulo Magisk: Magisk 31.1 si installa da TWRP, ma la ROM va in bootloop senza arrivare ad adb. Per recuperarla sono serviti <code>boot-recovery.sh</code> di kamakiri e il <code>boot.img</code> originale. La patch tocca solo <code>/system</code>, mai <code>boot</code>: nel caso peggiore il Bluetooth non parte, ma Android sì. Su LineageOS 20 il problema è lo stesso, ma disattivare la privacy LE manda lo stack in crash continuo con questo chip: LOS 20 non è coperto.</p><p><span class="language-label">English</span> The first attempt was a Magisk module: Magisk 31.1 installs from TWRP, but the ROM then bootloops without reaching adb. Recovering it took kamakiri's <code>boot-recovery.sh</code> and the stock <code>boot.img</code>. The patch only touches <code>/system</code>, never <code>boot</code>: in the worst case Bluetooth fails and Android still boots. LineageOS 20 has the same problem, but turning LE privacy off makes its stack crash-loop on this chip: LOS 20 is not covered.</p></div>
+      </article>
+
+    </main>
+
+    <div class="section-title"><span>02</span> TV IR Control / TV control over IR</div>
+
+    <main class="list">
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">06</span>
+          <h2>Cosa fa / What it does</h2>
+          <span class="repo-link">Power · Vol · Mute</span>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Su FireOS il telecomando Amazon comanda la TV con il suo emettitore IR: FireOS scarica da Amazon i codici della TV e li carica nel telecomando. LineageOS non lo fa, quindi Power, Volume e Muto restano muti. Il telecomando però conserva una tabella IR in un servizio Bluetooth LE (<code>fe151500-…</code>), e TV IR Control la scrive. Dopo il salvataggio è il telecomando stesso a mandare i codici alla TV, via infrarossi.</p><p><span class="language-label">English</span> On FireOS the Amazon remote drives the TV with its IR emitter: FireOS downloads the TV's codes from Amazon and loads them into the remote. LineageOS does not, so Power, Volume and Mute do nothing. The remote still keeps an IR table in a Bluetooth LE service (<code>fe151500-…</code>), and TV IR Control writes it. After saving, the remote itself sends the codes to the TV over infrared.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">07</span>
+          <h2>Uso / Use</h2>
+          <span class="repo-link">APK</span>
+        </div>
+        <div class="profile-terminal">
+          <div><span class="terminal-key">$</span><span class="terminal-equals"></span><span class="terminal-value">adb install tv-ir-control.apk</span></div>
+          <div><span class="terminal-key">1</span><span class="terminal-equals">→</span><span class="terminal-value">marca TV / TV brand</span></div>
+          <div><span class="terminal-key">2</span><span class="terminal-equals">→</span><span class="terminal-value">Prova Vol + / Test Vol +</span></div>
+          <div><span class="terminal-key">3</span><span class="terminal-equals">→</span><span class="terminal-value">Funziona: salva / It works: save</span></div>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Scegli la marca, punta il telecomando verso la TV e premi <em>Prova Vol +</em>: il telecomando invia solo quel codice, senza salvare nulla. Se il volume sale premi <em>Funziona</em>, altrimenti passa al codice successivo. Serve il telecomando associato (con il fix qui sopra), niente root.</p><p><span class="language-label">English</span> Pick the brand, point the remote at the TV and press <em>Test Vol +</em>: the remote sends that one code and saves nothing. If the volume goes up press <em>It works</em>, otherwise move to the next code. The remote must be paired (with the fix above); no root needed.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">08</span>
+          <h2>Database</h2>
+          <span class="repo-link">387 codici / codes</span>
+        </div>
+        <div class="profile-terminal">
+          <div><span class="terminal-key">source</span><span class="terminal-equals">=</span><span class="terminal-value">Flipper-IRDB/TVs (CC0)</span></div>
+          <div><span class="terminal-key">brands</span><span class="terminal-equals">=</span><span class="terminal-value">118</span></div>
+          <div><span class="terminal-key">protocols</span><span class="terminal-equals">=</span><span class="terminal-value">NEC · NECext · Samsung32 · RC5 · RC6 · SIRC · Kaseikyo · RCA · Pioneer · raw</span></div>
+          <div><span class="terminal-key">update</span><span class="terminal-equals">=</span><span class="terminal-value">weekly GitHub Action → release tv-ir-catalog</span></div>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Il database è dentro l'app, quindi funziona anche senza rete. Il tasto <em>Aggiorna database</em> scarica la versione più recente, che una GitHub Action ricostruisce ogni settimana da Flipper-IRDB. I segnali sono codificati con le stesse regole del Flipper Zero; il compilatore della tabella è verificato byte per byte su una tabella che comanda davvero una TV LG.</p><p><span class="language-label">English</span> The database is inside the app, so it works offline. The <em>Update database</em> button downloads the latest version, which a GitHub Action rebuilds every week from Flipper-IRDB. Signals are encoded with the Flipper Zero's rules; the table compiler is checked byte for byte against a table that really drives an LG TV.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">09</span>
+          <h2>Crediti / Credits</h2>
+          <span class="repo-link">non ufficiale / unofficial</span>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Costruito su kamakiri e amonet, sulle build LineageOS per sheldon e sullo stack Bluetooth AOSP. Il protocollo IR del telecomando l'ha ricostruito <a class="project-link" href="https://github.com/NullString1/ftv-ir-manager" target="_blank" rel="noopener">ftv-ir-manager ↗</a>: l'app è un'implementazione separata e non contiene il suo codice. Codici TV da <a class="project-link" href="https://github.com/Lucaslhm/Flipper-IRDB" target="_blank" rel="noopener">Flipper-IRDB ↗</a> (CC0). Il codice del repository è MIT. Non è affiliato né approvato da Amazon. Uso a tuo rischio.</p><p><span class="language-label">English</span> Built on kamakiri and amonet, the LineageOS sheldon builds and the AOSP Bluetooth stack. The remote's IR protocol was worked out by <a class="project-link" href="https://github.com/NullString1/ftv-ir-manager" target="_blank" rel="noopener">ftv-ir-manager ↗</a>: the app is a separate implementation with none of its code. TV codes from <a class="project-link" href="https://github.com/Lucaslhm/Flipper-IRDB" target="_blank" rel="noopener">Flipper-IRDB ↗</a> (CC0). The repository code is MIT. Not affiliated with or endorsed by Amazon. Use at your own risk.</p></div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <span class="prompt" aria-hidden="true">$</span> Un indirizzo che non cambia, un telecomando che torna e comanda la TV. / One address that stays put, one remote that comes back and drives the TV.
+    </footer>
+  </div>
+</body>
+</html>
