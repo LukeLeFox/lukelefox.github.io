@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>FireTV Sheldon Lineage fixes — Telecomando Amazon e controllo TV su LineageOS 18.1 / Amazon remote and TV control on LineageOS 18.1</title>
-  <meta name="description" content="Fire TV Stick Lite (sheldon) con LineageOS 18.1: fix per il telecomando Amazon che non si riconnette dopo il riavvio e app TV IR Control per accendere la TV e regolarne volume e muto via IR, come su FireOS. Fire TV Stick Lite (sheldon) on LineageOS 18.1: fix for the Amazon remote that never reconnects after a reboot, the TV IR Control app to drive the TV power, volume and mute over IR, as on FireOS, and a zip that closes adb over the network." />
-  <meta name="keywords" content="Fire TV Stick Lite, sheldon, LineageOS 18.1, Amazon remote, P4C6EN, IR, infrared, TV control, Flipper-IRDB, Bluetooth LE, RPA, LE privacy, libbluetooth.so, TWRP, kamakiri, amonet" />
+  <meta name="description" content="Fire TV Stick 3ª gen (sheldonp) con LineageOS 18.1: fix per il telecomando Amazon che non si riconnette dopo il riavvio e app TV IR Control per accendere la TV e regolarne volume e muto via IR, come su FireOS. Fire TV Stick 3rd Gen (sheldonp) on LineageOS 18.1: fix for the Amazon remote that never reconnects after a reboot, the TV IR Control app to drive the TV power, volume and mute over IR, as on FireOS, and a zip that closes adb over the network." />
+  <meta name="keywords" content="Fire TV Stick 3rd Gen, sheldonp, sheldon, LineageOS 18.1, Amazon remote, P4C6EN, IR, infrared, TV control, Flipper-IRDB, Bluetooth LE, RPA, LE privacy, libbluetooth.so, TWRP, kamakiri, amonet" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://lukelefox.github.io/firetv-sheldon-lineage-fixes/" />
   <link rel="stylesheet" href="../assets/css/style.css?v=19" />
@@ -25,7 +25,7 @@
         <div class="brand-text">
           <div class="eyebrow">~/lukelefox/firetv-sheldon-lineage-fixes</div>
           <h1>FireTV Sheldon Lineage fixes</h1>
-          <p><span class="prompt" aria-hidden="true">$</span> Fire TV Stick Lite · LineageOS 18.1 · Bluetooth LE · IR · TWRP</p>
+          <p><span class="prompt" aria-hidden="true">$</span> Fire TV Stick 3rd Gen · LineageOS 18.1 · Bluetooth LE · IR · TWRP</p>
         </div>
       </div>
       <nav class="topnav" aria-label="FireTV Sheldon Lineage fixes navigation">
@@ -41,16 +41,16 @@
       <div class="language-grid">
         <div class="language-block">
           <span class="language-label">Italiano</span>
-          <p>Su una Fire TV Stick Lite (sheldon) sbloccata con LineageOS 18.1, il telecomando Amazon si accoppia, funziona per qualche minuto e poi, dopo un riavvio, non si riconnette più. La causa è l'indirizzo Bluetooth casuale della Fire TV, che cambia a ogni avvio: il telecomando accetta solo quello visto al pairing. Una patch di 6 byte allo stack Bluetooth fa usare sempre l'indirizzo pubblico, e il telecomando si riconnette da solo a ogni riavvio. La seconda parte, l'app TV IR Control, rimette quello che FireOS fa e LineageOS no: il telecomando accende e spegne la TV e ne regola volume e muto via infrarossi, con 387 codici TV di 118 marche.</p>
+          <p>Su una Fire TV Stick 3ª gen (sheldonp) sbloccata con LineageOS 18.1, il telecomando Amazon si accoppia, funziona per qualche minuto e poi, dopo un riavvio, non si riconnette più. La causa è l'indirizzo Bluetooth casuale della Fire TV, che cambia a ogni avvio: il telecomando accetta solo quello visto al pairing. Una patch di 6 byte allo stack Bluetooth fa usare sempre l'indirizzo pubblico, e il telecomando si riconnette da solo a ogni riavvio. La seconda parte, l'app TV IR Control, rimette quello che FireOS fa e LineageOS no: il telecomando accende e spegne la TV e ne regola volume e muto via infrarossi, con 387 codici TV di 118 marche.</p>
         </div>
         <div class="language-block">
           <span class="language-label">English</span>
-          <p>On an unlocked Fire TV Stick Lite (sheldon) running LineageOS 18.1, the Amazon remote pairs, works for a few minutes and then never reconnects after a reboot. The cause is the Fire TV's random Bluetooth address, which changes at every boot: the remote only accepts the one it saw while pairing. A 6-byte patch to the Bluetooth stack makes it always use the public address, and the remote reconnects by itself on every reboot. The second part, the TV IR Control app, brings back what FireOS does and LineageOS does not: the remote turns the TV on and off and sets its volume and mute over infrared, with 387 TV codes from 118 brands.</p>
+          <p>On an unlocked Fire TV Stick 3rd Gen (sheldonp) running LineageOS 18.1, the Amazon remote pairs, works for a few minutes and then never reconnects after a reboot. The cause is the Fire TV's random Bluetooth address, which changes at every boot: the remote only accepts the one it saw while pairing. A 6-byte patch to the Bluetooth stack makes it always use the public address, and the remote reconnects by itself on every reboot. The second part, the TV IR Control app, brings back what FireOS does and LineageOS does not: the remote turns the TV on and off and sets its volume and mute over infrared, with 387 TV codes from 118 brands.</p>
         </div>
       </div>
       <div class="project-badges" aria-label="Project technologies">
-        <span class="project-badge">Fire TV Stick Lite</span>
-        <span class="project-badge">sheldon</span>
+        <span class="project-badge">Fire TV Stick 3rd Gen</span>
+        <span class="project-badge">sheldonp</span>
         <span class="project-badge">LineageOS 18.1</span>
         <span class="project-badge">Bluetooth LE</span>
         <span class="project-badge">ARM Thumb-2</span>
@@ -135,7 +135,7 @@
           <h2>Testato / Tested</h2>
           <span class="repo-link">5 riavvii / 5 reboots</span>
         </div>
-        <div class="project-copy"><p><span class="language-label">Italiano</span> Fire TV Stick Lite (sheldon), TWRP 3.6.1_9-0 con amonet, LineageOS 18.1-20220925-UNOFFICIAL-sheldon, telecomando P4C6EN. Zip provati sul dispositivo in tutte le combinazioni: installazione, seconda installazione (nessuna modifica), disinstallazione e reinstallazione. In cinque riavvii il telecomando si è riconnesso da solo, di solito in pochi secondi, senza crash dello stack Bluetooth.</p><p><span class="language-label">English</span> Fire TV Stick Lite (sheldon), TWRP 3.6.1_9-0 with amonet, LineageOS 18.1-20220925-UNOFFICIAL-sheldon, P4C6EN remote. Zips tested on the device in every order: install, second install (no change), uninstall and reinstall. Over five reboots the remote reconnected by itself, usually within seconds, with no Bluetooth stack crashes.</p></div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Fire TV Stick 3ª gen (sheldonp), TWRP 3.6.1_9-0 con amonet, LineageOS 18.1-20220925-UNOFFICIAL-sheldon, telecomando P4C6EN. Zip provati sul dispositivo in tutte le combinazioni: installazione, seconda installazione (nessuna modifica), disinstallazione e reinstallazione. In cinque riavvii il telecomando si è riconnesso da solo, di solito in pochi secondi, senza crash dello stack Bluetooth. La ROM si chiama <code>sheldon</code> su entrambi i modelli; sulla Lite non ho provato nulla.</p><p><span class="language-label">English</span> Fire TV Stick 3rd Gen (sheldonp), TWRP 3.6.1_9-0 with amonet, LineageOS 18.1-20220925-UNOFFICIAL-sheldon, P4C6EN remote. Zips tested on the device in every order: install, second install (no change), uninstall and reinstall. Over five reboots the remote reconnected by itself, usually within seconds, with no Bluetooth stack crashes. The ROM is called <code>sheldon</code> on both models; I have not tested anything on a Lite.</p></div>
       </article>
 
       <article class="item">
