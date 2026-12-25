@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LineageOS 22.2 per Fire TV Stick 3ª gen / Lite — Android 15 su sheldonp e sheldon / Android 15 on sheldonp and sheldon</title>
+  <meta name="description" content="LineageOS 22.2 (Android 15) su Fire TV Stick 3ª gen (sheldonp) e Lite (sheldon): pre-release di debug con SELinux enforcing, telecomando Amazon, decodifica video hardware, Netflix, Disney+ e Prime Video. LineageOS 22.2 (Android 15) on the Fire TV Stick 3rd Gen (sheldonp) and Lite (sheldon): a debug pre-release with SELinux enforcing, the Amazon remote, hardware video decoding, Netflix, Disney+ and Prime Video." />
+  <meta name="keywords" content="Fire TV Stick 3rd Gen, Fire TV Stick Lite, sheldonp, sheldon, LineageOS 22.2, Android 15, MT8695, SELinux, custom ROM, TWRP, kamakiri, amonet" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://lukelefox.github.io/firetv-sheldon-lineage-22.2/" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=19" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="LineageOS 22.2 for Fire TV Stick 3rd Gen / Lite — Android 15, debug pre-release" />
+  <meta property="og:description" content="LineageOS 22.2 (Android 15) on the Fire TV Stick 3rd Gen (sheldonp) and Lite (sheldon): a debug pre-release with SELinux enforcing, the Amazon remote, hardware video decoding, Netflix, Disney+ and Prime Video." />
+  <meta property="og:url" content="https://lukelefox.github.io/firetv-sheldon-lineage-22.2/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="LineageOS 22.2 for Fire TV Stick 3rd Gen / Lite — Android 15, debug pre-release" />
+  <meta name="twitter:description" content="LineageOS 22.2 (Android 15) on the Fire TV Stick 3rd Gen (sheldonp) and Lite (sheldon): a debug pre-release with SELinux enforcing, the Amazon remote, hardware video decoding, Netflix, Disney+ and Prime Video." />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="project-mark" aria-hidden="true">22</div>
+        <div class="brand-text">
+          <div class="eyebrow">~/lukelefox/firetv-sheldon-lineage-22.2</div>
+          <h1>FireTV Sheldon LineageOS 22.2</h1>
+          <p><span class="prompt" aria-hidden="true">$</span> Fire TV Stick 3rd Gen / Lite · Android 15 · SELinux enforcing</p>
+        </div>
+      </div>
+      <nav class="topnav" aria-label="FireTV Sheldon LineageOS 22.2 navigation">
+        <a class="nav-button" href="../"><span aria-hidden="true">./</span>home <small>Tech Diary</small></a>
+      </nav>
+    </header>
+
+    <section class="disclosure project-summary" aria-labelledby="los22-status">
+      <div class="disclosure-title" id="los22-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        pre-release di debug / debug pre-release · 24/12/2026
+      </div>
+      <div class="language-grid">
+        <div class="language-block">
+          <span class="language-label">Italiano</span>
+          <p>Android 15 su una Fire TV Stick 3ª gen (sheldonp), con un port non ufficiale di LineageOS 22.2. Telecomando Amazon, video a 1080p e app di streaming funzionano, e dall'ultima build SELinux è in modalità enforcing. È una versione per chi vuole provarla e sa recuperare un dispositivo che non si avvia: <strong>non è pronta per l'uso quotidiano</strong>.</p>
+        </div>
+        <div class="language-block">
+          <span class="language-label">English</span>
+          <p>Android 15 on a Fire TV Stick 3rd Gen (sheldonp), with an unofficial port of LineageOS 22.2. The Amazon remote, 1080p video and streaming apps work, and since the latest build SELinux is enforcing. It is for people who want to test it and can recover a device that does not boot: <strong>it is not ready for daily use</strong>.</p>
+        </div>
+      </div>
+      <div class="project-badges" aria-label="Project technologies">
+        <span class="project-badge">Fire TV Stick 3rd Gen</span>
+        <span class="project-badge">sheldonp</span>
+        <span class="project-badge">sheldon</span>
+        <span class="project-badge">LineageOS 22.2</span>
+        <span class="project-badge">Android 15</span>
+        <span class="project-badge">MT8695</span>
+        <span class="project-badge">Linux 4.4 CIP</span>
+        <span class="project-badge">SELinux enforcing</span>
+        <span class="project-badge">TWRP</span>
+        <span class="project-badge">amonet</span>
+        <span class="project-badge">debug</span>
+      </div>
+      <div class="project-actions">
+        <a class="nav-button" href="https://github.com/LukeLeFox/firetv-sheldon-lineage-22.2/releases/tag/debug-22.2-20261224" target="_blank" rel="noopener"><span aria-hidden="true">↓</span>avvertenze e download / warnings and download <small>GitHub ↗</small></a>
+        <a class="nav-button" href="https://github.com/LukeLeFox/firetv-sheldon-lineage-22.2/blob/main/INSTALL.md" target="_blank" rel="noopener"><span aria-hidden="true">./</span>guida / guide <small>INSTALL ↗</small></a>
+        <a class="nav-button" href="https://github.com/LukeLeFox/firetv-sheldon-lineage-22.2" target="_blank" rel="noopener"><span aria-hidden="true">./</span>sorgente / source <small>GitHub ↗</small></a>
+      </div>
+    </section>
+
+    <main>
+    <div class="section-title"><span>01</span> Stato / Status</div>
+
+    <div class="list">
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">01</span>
+          <h2>Cosa funziona / What works</h2>
+          <span class="repo-link">sheldonp</span>
+        </div>
+        <div class="language-grid">
+          <div class="language-block">
+            <span class="language-label">Italiano</span>
+            <ul class="project-list">
+              <li>Avvio, configurazione iniziale, Wi-Fi e audio</li>
+              <li>Telecomando Amazon via Bluetooth, che si riconnette dopo il riavvio</li>
+              <li>Decodifica hardware H.264 e VP9 a 1080p</li>
+              <li>SmartTube, Netflix, Disney+ e Prime Video, con root ADB spento</li>
+              <li>Standby e risveglio insieme alla TV</li>
+            </ul>
+          </div>
+          <div class="language-block">
+            <span class="language-label">English</span>
+            <ul class="project-list">
+              <li>Boot, first setup, Wi-Fi and audio</li>
+              <li>Amazon remote over Bluetooth, reconnecting after a reboot</li>
+              <li>Hardware decoding of H.264 and VP9 at 1080p</li>
+              <li>SmartTube, Netflix, Disney+ and Prime Video, with root ADB off</li>
+              <li>Standby and wake-up together with the TV</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">02</span>
+          <h2>Prove in enforcing / Tests when enforcing</h2>
+          <span class="repo-link">24/12/2026</span>
+        </div>
+        <div class="profile-terminal">
+          <div><span class="terminal-key">smarttube</span><span class="terminal-equals">=</span><span class="terminal-value">1 h · 30 fps</span></div>
+          <div><span class="terminal-key">disney+</span><span class="terminal-equals">=</span><span class="terminal-value">78 min · 24 fps · video protetto / protected</span></div>
+          <div><span class="terminal-key">netflix · prime</span><span class="terminal-equals">=</span><span class="terminal-value">prove brevi / short tests</span></div>
+          <div><span class="terminal-key">boot</span><span class="terminal-equals">=</span><span class="terminal-value">5/5 con la build precedente / on the previous build</span></div>
+          <div><span class="terminal-key">device</span><span class="terminal-equals">=</span><span class="terminal-value">1 × Fire TV Stick 3rd Gen (sheldonp)</span></div>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Ho una sola Fire TV Stick 3ª gen, quindi tutto questo vale per quel dispositivo. Sulla <strong>Lite</strong> non posso provare: <a class="project-link" href="https://github.com/LukeLeFox/firetv-sheldon-lineage-22.2/issues/1" target="_blank" rel="noopener">un utente segnala ↗</a> che la build precedente, ancora permissive, si avvia e che il telecomando funziona, ma YouTube è lento.</p><p><span class="language-label">English</span> I only have one Fire TV Stick 3rd Gen, so all of this is about that device. I cannot test the <strong>Lite</strong>: <a class="project-link" href="https://github.com/LukeLeFox/firetv-sheldon-lineage-22.2/issues/1" target="_blank" rel="noopener">one user reports ↗</a> that the previous build, still permissive, boots and that the remote works, but YouTube is slow.</p></div>
+      </article>
+    </div>
+
+    <div class="section-title"><span>02</span> Com'è fatta / How it works</div>
+
+    <div class="list">
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">03</span>
+          <h2>Android 15 su un kernel 4.4 / Android 15 on a 4.4 kernel</h2>
+          <span class="repo-link">MT8695</span>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> La Fire TV Stick ha driver e librerie di Fire OS 7, cioè Android 9, e un kernel Linux 4.4. Il port parte dagli alberi di amazon-oss e aggiorna il kernel con le patch a lungo termine CIP (<code>4.4.302-cip116</code>). Il resto è adattamento: librerie ponte per i vecchi file proprietari, correzioni alla composizione video MediaTek e un allocatore di memoria meno severo, perché alcune vecchie librerie andavano in crash con quello di Android 15. A una parte del sistema il kernel si dichiara più nuovo di quello che è, altrimenti la rete non parte.</p><p><span class="language-label">English</span> The Fire TV Stick has drivers and libraries from Fire OS 7, that is Android 9, and a Linux 4.4 kernel. The port starts from the amazon-oss trees and updates the kernel with the CIP long-term patches (<code>4.4.302-cip116</code>). The rest is adaptation: bridge libraries for the old proprietary files, fixes to MediaTek video composition and a less strict memory allocator, because some old vendor libraries crashed with the one in Android 15. The kernel reports itself as newer than it is to part of the system, otherwise networking does not start.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">04</span>
+          <h2>SELinux enforcing</h2>
+          <span class="repo-link">avc: denied</span>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Gli alberi di partenza non avevano nessuna policy. Ora ogni servizio del produttore ha il suo dominio: 18 giravano dentro <code>init</code> e in enforcing non sarebbero partiti. Il dubbio più grande era il video protetto, perché una libreria MediaTek fa aprire il TrustZone a <code>surfaceflinger</code>, cosa che Android vieta. La policy non aggira il divieto: l'accesso viene negato e Netflix e Disney+ funzionano lo stesso. <a class="project-link" href="https://github.com/LukeLeFox/firetv-sheldon-lineage-22.2/blob/main/docs/SELINUX.md" target="_blank" rel="noopener">Dettagli e limiti ↗</a>.</p><p><span class="language-label">English</span> The starting trees had no policy at all. Now each vendor service has its own domain: 18 of them ran inside <code>init</code> and would not have started when enforcing. The biggest doubt was protected video, because a MediaTek library makes <code>surfaceflinger</code> open TrustZone, which Android forbids. The policy does not work around it: the access is denied, and Netflix and Disney+ play anyway. <a class="project-link" href="https://github.com/LukeLeFox/firetv-sheldon-lineage-22.2/blob/main/docs/SELINUX.md" target="_blank" rel="noopener">Details and limits ↗</a>.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">05</span>
+          <h2>Telecomando / Remote</h2>
+          <span class="repo-link">Bluetooth LE</span>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> È lo stesso problema che avevo corretto su LineageOS 18.1: il telecomando Amazon accetta solo l'indirizzo Bluetooth visto al pairing. Qui la correzione è nel sorgente, quindi non serve nessuna patch a parte. L'app <a class="project-link" href="../firetv-sheldon-lineage-fixes/">TV IR Control</a>, per comandare accensione, volume e muto della TV, funziona anche su questa versione e si installa separatamente.</p><p><span class="language-label">English</span> It is the same problem I fixed on LineageOS 18.1: the Amazon remote only accepts the Bluetooth address it saw while pairing. Here the fix is in the source, so no separate patch is needed. The <a class="project-link" href="../firetv-sheldon-lineage-fixes/">TV IR Control</a> app, which drives the TV's power, volume and mute, also works on this version and is installed separately.</p></div>
+      </article>
+    </div>
+
+    <div class="section-title"><span>03</span> Prima di provarla / Before you try it</div>
+
+    <div class="list">
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">06</span>
+          <h2>Requisiti / Requirements</h2>
+          <span class="repo-link">TWRP · PS7669</span>
+        </div>
+        <div class="language-grid">
+          <div class="language-block">
+            <span class="language-label">Italiano</span>
+            <ul class="project-list">
+              <li>Fire TV Stick 3ª gen o Lite <strong>già sbloccata</strong>, con la TWRP di kamakiri/amonet</li>
+              <li>PC Linux con <code>adb</code> e kamakiri funzionante, per tornare in TWRP se non si avvia</li>
+              <li>TrustZone di Fire OS PS7669</li>
+              <li>Backup di dati e partizioni sul PC</li>
+              <li>Wipe dei dati se arrivi da un altro sistema</li>
+            </ul>
+          </div>
+          <div class="language-block">
+            <span class="language-label">English</span>
+            <ul class="project-list">
+              <li>Fire TV Stick 3rd Gen or Lite, <strong>already unlocked</strong>, with the kamakiri/amonet TWRP</li>
+              <li>Linux PC with <code>adb</code> and a working kamakiri, to get back to TWRP if it does not boot</li>
+              <li>TrustZone from Fire OS PS7669</li>
+              <li>Backup of data and partitions on the PC</li>
+              <li>Data wipe when coming from another system</li>
+            </ul>
+          </div>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Non sbloccare un dispositivo solo per provarla. Sblocco e flash possono renderlo inutilizzabile per sempre: lo fai a tuo rischio. Segui la <a class="project-link" href="https://github.com/LukeLeFox/firetv-sheldon-lineage-22.2/blob/main/INSTALL.md" target="_blank" rel="noopener">guida completa ↗</a>.</p><p><span class="language-label">English</span> Do not unlock a device just to try it. Unlocking and flashing can brick it permanently: you do it at your own risk. Follow the <a class="project-link" href="https://github.com/LukeLeFox/firetv-sheldon-lineage-22.2/blob/main/INSTALL.md" target="_blank" rel="noopener">full guide ↗</a>.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">07</span>
+          <h2>Limiti / Limits</h2>
+          <span class="repo-link">debug</span>
+        </div>
+        <div class="language-grid">
+          <div class="language-block">
+            <span class="language-label">Italiano</span>
+            <ul class="project-list">
+              <li>Build <code>userdebug</code> firmata con chiavi di test pubbliche: <strong>non è sicura</strong></li>
+              <li>Possibile kernel panic del Wi-Fi se il router rifiuta la prima connessione; la correzione c'è ma non è dimostrata</li>
+              <li>Il servizio dei codec video è andato in crash una volta all'avvio, poi è ripartito da solo</li>
+              <li>Netflix e Disney+ non partono con root ADB acceso</li>
+              <li>Non provati: HDMI-CEC, app Google, giorni interi di uso</li>
+            </ul>
+          </div>
+          <div class="language-block">
+            <span class="language-label">English</span>
+            <ul class="project-list">
+              <li><code>userdebug</code> build signed with public test keys: <strong>it is not secure</strong></li>
+              <li>Possible Wi-Fi kernel panic if the router rejects the first connection; a fix is included but not proven</li>
+              <li>The video codec service crashed once at boot, then restarted by itself</li>
+              <li>Netflix and Disney+ do not play with root ADB on</li>
+              <li>Not tested: HDMI-CEC, Google apps, days of use</li>
+            </ul>
+          </div>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Elenco completo nei <a class="project-link" href="https://github.com/LukeLeFox/firetv-sheldon-lineage-22.2/blob/main/KNOWN_ISSUES.md" target="_blank" rel="noopener">problemi noti ↗</a>. Lo zip contiene file proprietari di Amazon e MediaTek che il progetto <a class="project-link" href="https://github.com/LukeLeFox/firetv-sheldon-lineage-22.2/blob/main/PROPRIETARY.md" target="_blank" rel="noopener">non ha licenza di ridistribuire ↗</a>.</p><p><span class="language-label">English</span> Full list in the <a class="project-link" href="https://github.com/LukeLeFox/firetv-sheldon-lineage-22.2/blob/main/KNOWN_ISSUES.md" target="_blank" rel="noopener">known issues ↗</a>. The zip contains proprietary Amazon and MediaTek files that the project <a class="project-link" href="https://github.com/LukeLeFox/firetv-sheldon-lineage-22.2/blob/main/PROPRIETARY.md" target="_blank" rel="noopener">has no licence to redistribute ↗</a>.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">08</span>
+          <h2>Cerco tester / Testers wanted</h2>
+          <span class="repo-link">Lite</span>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Soprattutto con una Fire TV Stick Lite. Se la provi, apri una <a class="project-link" href="https://github.com/LukeLeFox/firetv-sheldon-lineage-22.2/issues" target="_blank" rel="noopener">segnalazione ↗</a> con modello, data della build, cosa stavi facendo e se usi Magisk. Prima di pubblicare un log togli indirizzi MAC, seriali, nomi delle reti e account.</p><p><span class="language-label">English</span> Especially with a Fire TV Stick Lite. If you try it, open an <a class="project-link" href="https://github.com/LukeLeFox/firetv-sheldon-lineage-22.2/issues" target="_blank" rel="noopener">issue ↗</a> with the model, the build date, what you were doing and whether you use Magisk. Before posting a log, remove MAC addresses, serial numbers, network names and accounts.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="project-head">
+          <span class="project-index">09</span>
+          <h2>Crediti / Credits</h2>
+          <span class="repo-link">non ufficiale / unofficial</span>
+        </div>
+        <div class="project-copy"><p><span class="language-label">Italiano</span> Il port si appoggia al lavoro di amazon-oss, R0rt1z2, fnschmidt, k4y0z, LineageOS, AOSP, CIP e <a class="project-link" href="https://github.com/LukeLeFox/firetv-sheldon-lineage-22.2/blob/main/CREDITS.md" target="_blank" rel="noopener">molti altri ↗</a>. Gran parte di port, debug e documentazione è fatta con Claude Code; installo e provo le build sul mio dispositivo. Nessun altro sviluppatore ha ancora revisionato il codice. Non è affiliato né approvato da LineageOS, Amazon, MediaTek o Anthropic.</p><p><span class="language-label">English</span> The port builds on the work of amazon-oss, R0rt1z2, fnschmidt, k4y0z, LineageOS, AOSP, CIP and <a class="project-link" href="https://github.com/LukeLeFox/firetv-sheldon-lineage-22.2/blob/main/CREDITS.md" target="_blank" rel="noopener">many others ↗</a>. Claude Code did much of the porting, debugging and documentation; I install and test the builds on my device. No other developer has reviewed the code yet. Not affiliated with or endorsed by LineageOS, Amazon, MediaTek or Anthropic.</p></div>
+      </article>
+    </div>
+
+    </main>
+
+    <footer class="footer">
+      <span class="prompt" aria-hidden="true">$</span> Una Fire TV del 2020, Android 15 e un po' di testardaggine. / A 2020 Fire TV, Android 15 and some stubbornness.
+    </footer>
+  </div>
+</body>
+</html>
